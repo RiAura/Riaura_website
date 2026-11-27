@@ -5,10 +5,12 @@ import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowD
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { audiences, journey, products, science, stages } from '../content';
 import { Action, Copy, Heading, Label, palette as c, sans } from '../ui';
-import { MotionPanel, ProductDiagram, useReducedMotion } from '../motion';
+import { MotionPanel, useReducedMotion } from '../motion';
+import { ProductVisual } from '../product-visual';
 import { Neuroplasticity } from '../neuro';
 import { Atlas } from '../atlas';
 import details from '../details.json';
+import '../landing-effects';
 import { HeroFigure } from '../hero-figure';
 
 const title = 'RiAura — Beyond Awakening';
@@ -81,9 +83,9 @@ export default function Landing() {
     onPress={() => go(target, target === 'products' ? index - 1 : undefined)} style={s.navItem}>
     <Text style={s.navText}>{label}</Text>
   </Pressable>);
-  const titleFont = wide ? Math.min(151, width * 0.098) : medium ? (width * 0.103) : Math.min(78, width * 0.171);
+  const titleFont = wide ? Math.min(140, width * 0.079) : medium ? 96 : width * 0.167;
 
-  return <SafeAreaView style={s.safe} edges={['top', 'left', 'right', 'bottom']}>
+  return <SafeAreaView nativeID={motion ? 'riaura-motion' : 'riaura-still'} style={s.safe} edges={['top', 'left', 'right', 'bottom']}>
     <Head><title>{title}</title><meta name="description" content={description} /></Head>
     <View pointerEvents="none" aria-hidden style={s.progressTrack}>
       <Animated.View style={[s.progressLine, { transform: [{ scaleX: progress }] }]} />
@@ -98,14 +100,13 @@ export default function Landing() {
           {width >= 1450 && wide ? <View style={[s.navigation, s.navPill]}>{navButtons}</View> : <View><Action label={menu ? 'Close menu' : 'Menu'} mode="plain" expanded={menu} onPress={() => setMenu(!menu)} /></View>}
           {wide && <View><Action label="Start your assessment" href="/detail/assessment" /></View>}
         </View>
-        {menu && !(width >= 1450 && wide) && <View style={s.menu}>{navButtons}</View>}
+        {menu && !(width >= 1450 && wide) && <MotionPanel enter enabled={motion} style={s.menu}>{navButtons}</MotionPanel>}
         <View style={[s.hero, wide && s.heroDesktop]}>
-          <MotionPanel enter enabled={motion} delay={70}>
-            <Heading size={titleFont} style={s.heroTitle}>Beyond{medium ? ' ' : '\n'}Awakening</Heading>
+          <MotionPanel style={s.subtitleRow} enter enabled={motion} delay={60}>
+            <View style={s.rule} /><Text style={s.subtitle}>Integrated human intelligence ecosystem</Text>
           </MotionPanel>
-          <MotionPanel style={s.subtitleRow} enter enabled={motion} delay={205}>
-            <Text style={s.subtitle}>Integrated human intelligence ecosystem</Text>
-            {medium && <><View style={s.rule} /><Text style={s.subtitle}>Understand · Engage · Grow</Text></>}
+          <MotionPanel style={wide && s.heroTitleDesktop} enter enabled={motion} delay={100}>
+            <Heading size={titleFont} style={[s.heroTitle,{lineHeight: titleFont*1.01}]}><Text>Beyond</Text>{'\n'}<Text style={s.emphasis}>Awakening</Text></Heading>
           </MotionPanel>
           <MotionPanel style={[s.heroArt, wide && s.heroArtDesktop, medium && !wide && s.heroArtTablet]}
             enter enabled={motion} delay={320}>
@@ -118,6 +119,7 @@ export default function Landing() {
               <Action label="Explore by age" mode="plain" onPress={() => go('age')} />
             </View>
           </MotionPanel>
+          {medium && <Text style={[s.mantra, wide && s.mantraDesktop]}>Understand · Engage · Grow</Text>}
           <MotionPanel style={[s.fact, wide && s.factDesktop]} enter enabled={motion} delay={420}>
             <Text style={s.factNumber}>8</Text>
             <Copy style={s.factBody}>Life stages in one ecosystem, from age 3 to 60+</Copy>
@@ -151,16 +153,17 @@ export default function Landing() {
             <Text style={[s.optionText, i === product && s.activeText]}>{item.name}</Text>
           </Pressable>)}
         </View>
-        <View style={[s.product, medium && s.row]}>
+        <View testID="product-showcase" style={[s.product, medium && s.row]}>
           <View accessible={false} style={[s.productArt, medium && s.flex]} aria-hidden pointerEvents="none">
             <MotionPanel enabled={motion} trigger={product} style={s.diagramFill}>
-              <ProductDiagram index={product} enabled={motion && !!visible.products} />
+              <ProductVisual index={product} animate={motion && !!visible.products} />
             </MotionPanel>
           </View>
           <MotionPanel enabled={motion} trigger={product} style={[s.panelContent, s.flex]}>
             <Label light>{selected.name} · {selected.status}</Label>
             <Heading size={medium ? 61 : 48} light>{selected.verb}.</Heading>
             <Copy light>{selected.description}</Copy>
+            <Text style={s.conceptCaption}>Illustrative concept</Text>
             <Action label={selected.name === 'Assessment' ? 'See Assessment details' : 'Explore RiAura ' + selected.name} href={`/detail/${selected.detail}`} mode="light" />
           </MotionPanel>
         </View>
@@ -194,9 +197,9 @@ export default function Landing() {
 
       {band('learn', <View style={s.stack}>
         <Label light>Learn</Label><Heading light size={titleSize}>Grounded in science.</Heading>
-        <View style={[s.cards, medium && s.row]}>{science.map(([title, body]) => <View key={title} style={[s.card, s.flex]}>
+        <View style={[s.cards, medium && s.row]}>{science.map(([title, body], i) => <MotionPanel key={title} enter enabled={motion && !!seen.learn} delay={120+i*125} style={[s.scienceItem, s.flex]}>
           <Heading light size={30}>{title}</Heading><Copy light>{body}</Copy>
-        </View>)}</View>
+        </MotionPanel>)}</View>
         <Atlas motion={motion} visible={!!visible.learn} row={medium} />
         <Neuroplasticity motion={motion} visible={!!visible.learn} row={medium} />
         <View style={s.actions}><Action label="Read our research standards" href="/detail/research" mode="light" /><Action label="Explore brain health" href="/detail/learn" mode="light" /></View>
@@ -269,19 +272,23 @@ const s = StyleSheet.create({
   navText: { color: c.forest, fontSize: 13, fontWeight: '600' },
   menu: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: c.line },
   hero: { gap: 14, paddingTop: 39, paddingBottom: 21, overflow: 'hidden' },
-  heroDesktop: { minHeight: 785, paddingTop: 45, justifyContent: 'flex-start' },
-  heroTitle: { fontFamily: sans, fontWeight: '200', letterSpacing: -3 },
+  heroDesktop: { minHeight: 675, paddingTop: 104, justifyContent: 'flex-start' },
+  heroTitleDesktop: { width: '51%' },
+  heroTitle: { fontFamily: sans, fontWeight: '500', letterSpacing: -3.8 },
+  emphasis: {fontFamily: Platform.OS==='ios'?'Georgia': 'serif',fontStyle:'italic',fontWeight:'400',color:'#405648'},
+  mantra:{fontSize:12,color:c.forest,letterSpacing:1.1},
+  mantraDesktop:{position:'absolute',right:0,bottom:30},
   subtitleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 5 },
-  subtitle: { fontSize: 13, color: '#41484D' },
-  rule: { height: 1, flex: 1, backgroundColor: '#676F74' },
-  heroArt: { width: '100%', maxWidth: 470, alignSelf: 'center', height: 325, overflow: 'hidden' },
+  subtitle: { fontSize: 10, fontWeight:'700', textTransform:'uppercase', letterSpacing:1.6, color: '#41484D', flexShrink:1 },
+  rule: { height: 2, width: 36, backgroundColor: '#99773D' },
+  heroArt: { width: '100%', alignSelf: 'center', height: 350, overflow: 'hidden' },
   heroArtTablet: { height: 420 },
-  heroArtDesktop: { position: 'absolute', bottom: 25, height: 505, width: '46%', maxWidth: 610 },
+  heroArtDesktop: { position: 'absolute', top: 26, right: 0, height: 570, width: '48%' },
   heroCopy: { gap: 12, backgroundColor: '#FDFDFB' },
-  heroCopyDesktop: { position: 'absolute', bottom: 145, left: 0, width: '24%', backgroundColor: 'transparent' },
+  heroCopyDesktop: { marginTop: 12, width: '45%', backgroundColor: 'transparent' },
   heroLead: { fontSize: 20, lineHeight: 28, color: '#20292D' },
   fact: { borderRadius: 4, borderTopWidth: 2, borderTopColor: '#A18B59', backgroundColor: c.sage, padding: 20, gap: 5, marginTop: 8 },
-  factDesktop: { position: 'absolute', bottom: 50, right: 0, width: '21%', maxWidth: 290 },
+  factDesktop: { position:'absolute',bottom:85,right:18,width:185,backgroundColor:'#E9E6D9',padding:13 },
   factNumber: { fontFamily: sans, fontSize: 51, fontWeight: '300', lineHeight: 56, color: c.ink },
   factBody: { color: '#283B2D' },
   factCredit: { fontSize: 12, fontWeight: '700', color: c.ink, borderTopColor: '#B8D0B0', borderTopWidth: 1, marginTop: 7, paddingTop: 9 },
@@ -309,15 +316,17 @@ const s = StyleSheet.create({
   optionText: { color: c.forest, fontSize: 13, fontWeight: '700' },
   active: { backgroundColor: c.forest, borderColor: c.forest },
   activeText: { color: '#FFF' },
-  product: { backgroundColor: c.night, overflow: 'hidden', borderRadius: 6 },
-  productArt: { minHeight: 315, backgroundColor: '#19242C' },
-  panelContent: { padding: 28, gap: 14 },
+  product: { backgroundColor: c.night, overflow: 'hidden', borderRadius: 14 },
+  productArt: { minHeight: 360, backgroundColor: '#19242C' },
+  panelContent: { padding: 34, gap: 20, justifyContent: 'center' },
+  conceptCaption: { color: '#B8C9BE', fontSize: 11, letterSpacing: 0.65 },
   darkOption: { borderColor: '#81968B' },
   lightText: { color: '#E6EDE4' },
   darkText: { color: c.ink },
   ageActive: { backgroundColor: c.gold, borderColor: c.gold },
   agePanel: { padding: 22, borderRadius: 6, backgroundColor: c.sage, gap: 9, marginTop: 6 },
   cards: { gap: 14, marginTop: 9 },
+  scienceItem:{borderTopWidth:1,borderTopColor:'#9D926D',paddingVertical:18,paddingRight:16,gap:12},
   card: { padding: 22, borderColor: '#B7C6B7', borderWidth: 1, borderRadius: 6, gap: 10 },
   journeyItem: { borderTopColor: '#AABAAB', borderTopWidth: 1, paddingVertical: 13, gap: 7 },
   footer: { backgroundColor: '#E8ECE2' },

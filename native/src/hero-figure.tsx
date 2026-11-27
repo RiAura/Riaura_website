@@ -4,7 +4,7 @@ import { usePulse } from './motion';
 export function HeroFigure({ motion }: { motion: boolean }) {
   const phase = usePulse(motion, 6400);
   const scale = phase.interpolate({ inputRange: [0, 1], outputRange: [1, 1.065] });
-  return <View style={styles.frame}>
+  return <View testID="hero-field" style={styles.frame}>
     <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
       <Image source={require('../assets/living-intelligence.jpg')} resizeMode="cover"
         accessibilityLabel="Bronze profile illuminated by intricate golden neural pathways"
