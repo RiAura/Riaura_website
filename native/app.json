@@ -9,8 +9,10 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "static"
+      "output": "static",
+      "favicon": "./assets/riaura-mark.png"
     },
+    "icon": "./assets/riaura-mark.png",
     "userInterfaceStyle": "light",
     "name": "RiAura",
     "slug": "riaura",

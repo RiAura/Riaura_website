@@ -6,6 +6,7 @@ import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import details from '../../details.json';
 import { Action, Copy, Heading, Label, palette as c } from '../../ui';
+import { BrandMark } from '../../brand-mark';
 
 const assessmentUrl = process.env.EXPO_PUBLIC_ASSESSMENT_URL;
 const roles = ['Individual', 'Parent', 'School or institution', 'Organisation', 'Researcher or partner', 'Media'];
@@ -82,6 +83,7 @@ export default function Detail() {
     <Head><title>{title} | RiAura</title></Head>
     <ScrollView keyboardShouldPersistTaps="handled">
       <View style={s.wrap}>
+        <BrandMark/>
         <Action label="RiAura home" href="/" mode="plain" />
         <Label>RiAura</Label>
         <Heading size={width >= 760 ? 68 : 43}>{title}</Heading>

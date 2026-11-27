@@ -61,6 +61,15 @@ export function ProductPathways({motion,selected,onSelect,onBack,embedded=false}
   const section=useRef<HTMLElement>(null);
   const [entered,setEntered]=useState(false);
   useEffect(()=>{
+    if(selected===null)return;
+    const dismiss=(event:PointerEvent)=>{
+      const active=section.current?.querySelector('.pathway-node-'+selected);
+      if(!active?.contains(event.target as Node))onSelect(null);
+    };
+    document.addEventListener('pointerdown',dismiss,true);
+    return()=>document.removeEventListener('pointerdown',dismiss,true);
+  },[selected,onSelect]);
+  useEffect(()=>{
     const element=section.current;if(!element)return;
     const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setEntered(true);observer.disconnect()}},{threshold:.25});
     observer.observe(element);return()=>observer.disconnect();
@@ -87,7 +96,7 @@ export function ProductPathways({motion,selected,onSelect,onBack,embedded=false}
           onPointerLeave={e=>{if(e.pointerType==='mouse'&&open)onSelect(null)}}
           onKeyDown={e=>{if(e.key==='Escape'&&open){e.currentTarget.querySelector('button')?.focus();onSelect(null)}}}
           onBlur={e=>{if(open&&!e.currentTarget.contains(e.relatedTarget))onSelect(null)}}>
-          <button className="pathway-trigger" aria-label={'Explore '+product.name} aria-expanded={open} aria-controls={'pathway-preview-'+i} onFocus={()=>onSelect(i)} onClick={()=>onSelect(i)}>
+          <button className="pathway-trigger" aria-label={'Explore '+product.name} aria-expanded={open} aria-controls={open?'pathway-preview-'+i:undefined} onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))onSelect(i)}} onClick={()=>onSelect(i)}>
             <span className="pathway-icon" aria-hidden="true">{nodes[i].symbol}</span><span><strong>{product.name}</strong><small>{product.verb}.</small></span>
           </button>
           {open&&<div id={'pathway-preview-'+i} className="pathway-preview" data-testid={'product-preview-'+i}>
