@@ -1,0 +1,14 @@
+.neural-story{position:relative;height:176vh;color:#fdfdfb;background:#10181c;border-radius:6px}
+.neural-stage{position:sticky;top:0;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:76vh;background:radial-gradient(ellipse at 25% 50%,#26332e,#10181c 63%);overflow:hidden}
+.neural-stage canvas{width:100%;height:52vh;display:block}
+.neural-copy{padding:clamp(20px,4vw,64px);font-family:Arial,sans-serif}
+.neural-copy small{color:#d6b06a;letter-spacing:.12em;font-size:11px;text-transform:uppercase}
+.neural-copy h3{font-size:clamp(30px,4.3vw,74px);font-weight:500;line-height:1.04;letter-spacing:-.045em;margin:28px 0 12px}
+.neural-copy p{font-size:17px;line-height:1.5;color:#d4ddd7;margin:0 0 26px}
+.neural-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.neural-tabs button{color:#fdfdfb;background:transparent;border:1px solid #768680;padding:10px 12px;min-height:44px;border-radius:24px;cursor:pointer}
+.neural-tabs button[aria-pressed=true]{background:#d6b06a;color:#131a19;border-color:#d6b06a}
+.chapter-marker{pointer-events:none;position:absolute;height:1px;left:0}.marker-0{top:0}.marker-1{top:50vh}.marker-2{top:100vh}
+@keyframes chapter-in{from{opacity:.35;transform:translateY(15px)}to{opacity:1;transform:none}}.chapter-enter{animation:chapter-in .55s ease-out}
+@media(max-width:720px){.neural-stage{display:flex;flex-direction:column;justify-content:center}.neural-stage canvas{height:26vh}.neural-copy{padding:18px 20px 24px}.neural-copy h3{margin:17px 0 8px}.neural-copy p{margin-bottom:12px}}
+@media(max-height:570px){.neural-story{height:auto}.neural-stage{position:relative}.chapter-marker{display:none}}

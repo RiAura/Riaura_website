@@ -8,6 +8,7 @@ import { Action, Copy, Heading, Label, palette as c, sans } from '../ui';
 import { MotionPanel, ProductDiagram, useReducedMotion } from '../motion';
 import { Neuroplasticity } from '../neuro';
 import { Atlas } from '../atlas';
+import details from '../details.json';
 import { HeroFigure } from '../hero-figure';
 
 const title = 'RiAura — Beyond Awakening';
@@ -219,6 +220,13 @@ export default function Landing() {
         <View style={s.actions}><Action label="Meet RiAura" href="/detail/about" mode="light" /><Action label="See the roadmap" href="/detail/roadmap" mode="light" /></View>
       </View>, s.dark)}
 
+      <View style={[s.band, s.sage]}><View style={[s.wrap, s.stack, { paddingHorizontal: gutter }]}>
+        <Label>Explore RiAura</Label><Heading size={titleSize}>The complete guide.</Heading>
+        <View style={s.guide}>{Object.entries(details).map(([slug, entry]) =>
+          <View key={slug} style={s.guideItem}><Action label={entry.title} href={`/detail/${slug}`} mode="plain" /></View>
+        )}</View>
+      </View></View>
+
       <View style={s.band}><View style={[s.wrap, s.stack, { paddingHorizontal: gutter }]}>
         <Heading size={titleSize} style={{ maxWidth: 950 }}>Understanding where you are is where growth begins.</Heading>
         <View style={s.actions}><Action label="Start your assessment" href="/detail/assessment" /><Action label="Talk to our team" href="/detail/contact" mode="plain" /></View>
@@ -280,6 +288,8 @@ const s = StyleSheet.create({
   heroTools: { flexDirection: 'row', flexWrap: 'wrap', gap: 15, marginTop: 'auto', alignSelf: 'flex-start' },
   motionToggle: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 2 },
   motionText: { color: '#515B60', fontSize: 12, fontWeight: '600' },
+  guide: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  guideItem: { maxWidth: '100%' },
   progressTrack: { position: 'absolute', top: 0, left: 0, right: 0, height: 3, zIndex: 5 },
   progressLine: { height: '100%', width: '100%', backgroundColor: c.gold, transformOrigin: 'left center' },
   ageTrack: { height: 2, backgroundColor: '#53695E', marginTop: 2 },
