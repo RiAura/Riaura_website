@@ -1,0 +1,49 @@
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { MotionPanel, NeuralDiagram } from './motion';
+import { Copy, Heading, Label, palette as c } from './ui';
+
+const phases = [
+  ['Form', 'The brain is designed to adapt.', 'Experiences and learning can change how networks of brain cells communicate.'],
+  ['Strengthen', 'Practice can reinforce connections.', 'Repeated engagement can strengthen patterns of activity associated with a learned skill.'],
+  ['Reorganise', 'Learning can reshape a network.', 'Connections can change as we learn, adapt and respond to new experiences.'],
+] as const;
+
+export function Neuroplasticity({ motion, visible, row }: { motion: boolean; visible: boolean; row: boolean }) {
+  const [stage, setStage] = useState(0);
+  const [, title, description] = phases[stage];
+  return <View style={[s.card, row && s.row]}>
+    <View style={s.diagram} accessible={false} aria-hidden pointerEvents="none">
+      <NeuralDiagram stage={stage} enabled={motion && visible} />
+    </View>
+    <View style={s.content}>
+      <Label light>Neuroplasticity</Label>
+      <View style={s.controls}>
+        {phases.map(([label], i) => <Pressable key={label} accessibilityRole="button" aria-pressed={stage === i}
+          accessibilityState={Platform.OS === 'web' ? undefined : { selected: stage === i }}
+          onPress={() => setStage(i)} style={[s.choice, stage === i && s.selected]}>
+          <Text style={[s.name, stage === i && s.selectedName]}>{label}</Text>
+        </Pressable>)}
+      </View>
+      <MotionPanel enabled={motion} trigger={stage} style={s.chapter}>
+        <Heading light size={row ? 40 : 32}>{title}</Heading>
+        <Copy light>{description}</Copy>
+      </MotionPanel>
+      <Text style={s.note}>Conceptual illustration of neural connections.</Text>
+    </View>
+  </View>;
+}
+
+const s = StyleSheet.create({
+  card: { backgroundColor: c.night, borderRadius: 6, overflow: 'hidden', marginTop: 10 },
+  row: { flexDirection: 'row', alignItems: 'stretch' },
+  diagram: { flexGrow: 1, flexBasis: '46%', minHeight: 244, backgroundColor: '#192F28' },
+  content: { flexGrow: 1, flexBasis: '54%', minWidth: 0, gap: 13, padding: 23 },
+  controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  choice: { minHeight: 44, paddingHorizontal: 11, paddingVertical: 9, justifyContent: 'center', borderColor: '#86998B', borderWidth: 1, borderRadius: 4 },
+  selected: { borderColor: c.gold, backgroundColor: c.gold },
+  name: { color: c.paper, fontSize: 12, fontWeight: '700' },
+  selectedName: { color: c.ink },
+  chapter: { gap: 8 },
+  note: { color: '#ACBEB2', fontSize: 12 },
+});

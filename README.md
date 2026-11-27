@@ -1,4 +1,9 @@
 # RiAura &times; Porsche 911 Carrera Edition
+
+## Expo landing page
+
+The cross-platform RiAura landing page is in [native](native/README.md). From this branch, run `cd native && npm ci && npm run web` to start it, or run `npm run ios` or `npm run android` from the same directory.
+
 ## Interactive 3D Human Brain & Performance Architecture
 
 A high-performance interactive 3D web experience marrying the design language of the **[Porsche 911 Carrera](https://www.porsche.com/middle-east/_india_/models/911/carrera-models/911-carrera/)** with **RiAura - Beyond Awakening** and cutting-edge 3D neuroanatomical visualization.
