@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { MotionPanel, NeuralDiagram } from './motion';
+import { Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { MotionPanel, usePulse } from './motion';
 import { Copy, Heading, Label, palette as c } from './ui';
 
 const phases = [
@@ -11,10 +11,16 @@ const phases = [
 
 export function Neuroplasticity({ motion, visible, row }: { motion: boolean; visible: boolean; row: boolean }) {
   const [stage, setStage] = useState(0);
+  const phase=usePulse(motion&&visible,3600);
+  const scale=phase.interpolate({inputRange:[0,1],outputRange:[1,1.07]});
   const [, title, description] = phases[stage];
   return <View style={[s.card, row && s.row]}>
     <View style={s.diagram} accessible={false} aria-hidden pointerEvents="none">
-      <NeuralDiagram stage={stage} enabled={motion && visible} />
+      <MotionPanel style={StyleSheet.absoluteFill} enabled={motion&&visible} trigger={stage}>
+        <Animated.View style={[StyleSheet.absoluteFill,{transform:[{scale}],opacity:[.62,.82,1][stage]}]}>
+          <Image source={require('../public/anatomy/neuron-microscopy.jpg')} resizeMode="cover" style={s.image}/>
+        </Animated.View>
+      </MotionPanel>
     </View>
     <View style={s.content}>
       <Label light>Neuroplasticity</Label>
@@ -37,7 +43,8 @@ export function Neuroplasticity({ motion, visible, row }: { motion: boolean; vis
 const s = StyleSheet.create({
   card: { backgroundColor: '#161D23', borderRadius: 6, overflow: 'hidden', marginTop: 10 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
-  diagram: { flexGrow: 1, flexBasis: '46%', minHeight: 244, backgroundColor: '#10181F' },
+  diagram: { flexGrow: 1, flexBasis: '46%', minHeight: 300, backgroundColor: '#10181F',overflow:'hidden' },
+  image:{width:'100%',height:'100%'},
   content: { flexGrow: 1, flexBasis: '54%', minWidth: 0, gap: 13, padding: 23 },
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   choice: { minHeight: 44, paddingHorizontal: 11, paddingVertical: 9, justifyContent: 'center', borderColor: '#86998B', borderWidth: 1, borderRadius: 4 },

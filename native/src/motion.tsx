@@ -24,13 +24,24 @@ export function useReducedMotion() {
   return systemReduced;
 }
 
-export function MotionPanel({ children, enabled, trigger, delay = 0, enter = false, style }: {
+export type MotionVariant = 'rise' | 'left' | 'right' | 'scale' | 'fade' | 'settle';
+const movement: Record<MotionVariant,{x:number;y:number;scale:number;duration:number}> = {
+  rise:{x:0,y:30,scale:1,duration:760},
+  left:{x:-34,y:0,scale:.985,duration:870},
+  right:{x:34,y:0,scale:.985,duration:870},
+  scale:{x:0,y:10,scale:.94,duration:820},
+  fade:{x:0,y:0,scale:1,duration:650},
+  settle:{x:0,y:45,scale:.975,duration:980},
+};
+
+export function MotionPanel({ children, enabled, trigger, delay = 0, enter = false, style, variant='rise' }: {
   children: ReactNode; enabled: boolean; trigger?: number | string | boolean; delay?: number;
-  enter?: boolean; style?: StyleProp<ViewStyle>;
+  enter?: boolean; style?: StyleProp<ViewStyle>; variant?:MotionVariant;
 }) {
   const [progress] = useState(() => new Animated.Value(1));
   const played = useRef(false);
   const entered = useRef(false);
+  const motion=movement[variant];
 
   useEffect(() => {
     if (!enabled || (enter ? entered.current : !played.current)) {
@@ -40,14 +51,18 @@ export function MotionPanel({ children, enabled, trigger, delay = 0, enter = fal
     }
     entered.current = true;
     progress.setValue(0);
-    const animation = Animated.timing(progress, { toValue: 1, duration: 670, delay, easing: Easing.out(Easing.cubic), useNativeDriver, isInteraction: false });
+    const animation = Animated.timing(progress, { toValue: 1, duration: motion.duration, delay, easing: Easing.bezier(.16,1,.3,1), useNativeDriver, isInteraction: false });
     animation.start();
     return () => animation.stop();
-  }, [delay, enabled, enter, progress, trigger]);
+  }, [delay, enabled, enter, motion, progress, trigger]);
 
   return <Animated.View style={[style, {
     opacity: progress.interpolate({ inputRange: [0, 1], outputRange: [enter ? 0 : 0.5, 1] }),
-    transform: [{ translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [enter ? 21 : 12, 0] }) }],
+    transform: [
+      {translateX:progress.interpolate({inputRange:[0,1],outputRange:[motion.x,0]})},
+      {translateY:progress.interpolate({inputRange:[0,1],outputRange:[enter?motion.y:motion.y*.65,0]})},
+      {scale:progress.interpolate({inputRange:[0,1],outputRange:[motion.scale,1]})},
+    ],
   }]}>{children}</Animated.View>;
 }
 

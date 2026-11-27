@@ -6,8 +6,8 @@ export function HeroFigure({ motion }: { motion: boolean }) {
   const scale = phase.interpolate({ inputRange: [0, 1], outputRange: [1, 1.065] });
   return <View testID="hero-field" style={styles.frame}>
     <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ scale }] }]}>
-      <Image source={require('../assets/living-intelligence.jpg')} resizeMode="cover"
-        accessibilityLabel="Bronze profile illuminated by intricate golden neural pathways"
+      <Image source={require('../assets/lifelong-learning.jpg')} resizeMode="cover"
+        accessibilityLabel="A child, an adult and an older adult exploring a cognitive reasoning activity together"
         accessible style={styles.portrait} />
     </Animated.View>
   </View>;
