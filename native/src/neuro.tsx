@@ -35,9 +35,9 @@ export function Neuroplasticity({ motion, visible, row }: { motion: boolean; vis
 }
 
 const s = StyleSheet.create({
-  card: { backgroundColor: c.night, borderRadius: 6, overflow: 'hidden', marginTop: 10 },
+  card: { backgroundColor: '#161D23', borderRadius: 6, overflow: 'hidden', marginTop: 10 },
   row: { flexDirection: 'row', alignItems: 'stretch' },
-  diagram: { flexGrow: 1, flexBasis: '46%', minHeight: 244, backgroundColor: '#192F28' },
+  diagram: { flexGrow: 1, flexBasis: '46%', minHeight: 244, backgroundColor: '#10181F' },
   content: { flexGrow: 1, flexBasis: '54%', minWidth: 0, gap: 13, padding: 23 },
   controls: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   choice: { minHeight: 44, paddingHorizontal: 11, paddingVertical: 9, justifyContent: 'center', borderColor: '#86998B', borderWidth: 1, borderRadius: 4 },

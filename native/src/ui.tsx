@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
 
 export const palette = {
-  paper: '#F7F6F0', ink: '#101719', forest: '#26483E', sage: '#DFEAD8',
-  gold: '#D8B77E', night: '#13221E', muted: '#4D6056', line: '#D8DCD1',
+  paper: '#FDFDFB', ink: '#0E1418', forest: '#26363A', sage: '#E8F6E1',
+  gold: '#D6B06A', night: '#0E1418', muted: '#4C555B', line: '#D5DADC',
 };
-export const serif = Platform.select({ web: 'Georgia, serif', ios: 'Georgia', default: 'serif' });
+export const sans = Platform.select({ web: 'Helvetica Neue, Arial, sans-serif', ios: 'Helvetica Neue', default: 'sans-serif' });
 
 export function Label({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return <Text style={[styles.label, light && styles.gold]}>{children}</Text>;
@@ -42,7 +42,7 @@ export function Action({ label, href, onPress, mode = 'solid', expanded }: Actio
 const styles = StyleSheet.create({
   label: { color: palette.forest, fontSize: 11, fontWeight: '700', letterSpacing: 2.1, lineHeight: 19, textTransform: 'uppercase' },
   gold: { color: palette.gold },
-  heading: { color: palette.ink, fontFamily: serif, letterSpacing: -1.6 },
+  heading: { color: palette.ink, fontFamily: sans, fontWeight: '600', letterSpacing: -1.6 },
   paper: { color: palette.paper },
   copy: { color: palette.muted, fontSize: 16, lineHeight: 25 },
   soft: { color: '#D5DFD4' },

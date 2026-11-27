@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Head } from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
-import { Animated, Image, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { audiences, journey, products, science, stages } from '../content';
-import { Action, Copy, Heading, Label, palette as c, serif } from '../ui';
-import { HeroField, MotionPanel, ProductDiagram, useReducedMotion } from '../motion';
+import { Action, Copy, Heading, Label, palette as c, sans } from '../ui';
+import { MotionPanel, ProductDiagram, useReducedMotion } from '../motion';
 import { Neuroplasticity } from '../neuro';
 import { Atlas } from '../atlas';
+import { HeroFigure } from '../hero-figure';
 
 const title = 'RiAura — Beyond Awakening';
 const description = 'An integrated human intelligence ecosystem. Understand your mind, engage it, and keep growing at every stage of life.';
@@ -79,7 +80,7 @@ export default function Landing() {
     onPress={() => go(target, target === 'products' ? index - 1 : undefined)} style={s.navItem}>
     <Text style={s.navText}>{label}</Text>
   </Pressable>);
-  const heroSize = Math.min(width - gutter * 2, wide ? 650 : medium ? 720 : 500);
+  const titleFont = wide ? Math.min(151, width * 0.098) : medium ? (width * 0.103) : Math.min(78, width * 0.171);
 
   return <SafeAreaView style={s.safe} edges={['top', 'left', 'right', 'bottom']}>
     <Head><title>{title}</title><meta name="description" content={description} /></Head>
@@ -93,35 +94,42 @@ export default function Landing() {
             <View accessible={false} style={s.logo}><View style={s.logoInner} /></View>
             <Text style={s.wordmark}>RiAura</Text>
           </Pressable>
-          {width >= 1450 && wide ? <View style={s.navigation}>{navButtons}</View> : <View><Action label={menu ? 'Close menu' : 'Menu'} mode="plain" expanded={menu} onPress={() => setMenu(!menu)} /></View>}
+          {width >= 1450 && wide ? <View style={[s.navigation, s.navPill]}>{navButtons}</View> : <View><Action label={menu ? 'Close menu' : 'Menu'} mode="plain" expanded={menu} onPress={() => setMenu(!menu)} /></View>}
           {wide && <View><Action label="Start your assessment" href="/detail/assessment" /></View>}
         </View>
         {menu && !(width >= 1450 && wide) && <View style={s.menu}>{navButtons}</View>}
-        <View style={[s.hero, wide && s.row]}>
-          <View style={[s.heroCopy, wide && s.flex]}>
-            <MotionPanel enter enabled={motion && !seen.ecosystem}><Label>Integrated human intelligence ecosystem</Label></MotionPanel>
-            <MotionPanel enter enabled={motion && !seen.ecosystem} delay={95}><Heading size={wide ? Math.min(110, width * 0.075) : medium ? 88 : width < 370 ? 52 : 62} style={s.heroTitle}>
-              Beyond{'\n'}<Text style={s.heroItalic}>Awakening.</Text>
-            </Heading></MotionPanel>
-            <MotionPanel enter enabled={motion && !seen.ecosystem} delay={190}><Copy style={s.heroLead}>Understand your mind, engage it, and keep growing at every stage of life.</Copy></MotionPanel>
-            <MotionPanel style={s.actions} enter enabled={motion && !seen.ecosystem} delay={235}>
+        <View style={[s.hero, wide && s.heroDesktop]}>
+          <MotionPanel enter enabled={motion} delay={70}>
+            <Heading size={titleFont} style={s.heroTitle}>Beyond{medium ? ' ' : '\n'}Awakening</Heading>
+          </MotionPanel>
+          <MotionPanel style={s.subtitleRow} enter enabled={motion} delay={205}>
+            <Text style={s.subtitle}>Integrated human intelligence ecosystem</Text>
+            {medium && <><View style={s.rule} /><Text style={s.subtitle}>Understand · Engage · Grow</Text></>}
+          </MotionPanel>
+          <MotionPanel style={[s.heroArt, wide && s.heroArtDesktop, medium && !wide && s.heroArtTablet]}
+            enter enabled={motion} delay={320}>
+            <HeroFigure motion={motion && !!visible.top} />
+          </MotionPanel>
+          <MotionPanel style={[s.heroCopy, wide && s.heroCopyDesktop]} enter enabled={motion} delay={260}>
+            <Copy style={s.heroLead}>Understand your mind, engage it, and keep growing at every stage of life.</Copy>
+            <View style={s.actions}>
               <Action label="Start your assessment" href="/detail/assessment" />
               <Action label="Explore by age" mode="plain" onPress={() => go('age')} />
-            </MotionPanel>
-          </View>
-          <MotionPanel style={[s.heroArt, wide && s.flex, { minHeight: wide ? 590 : heroSize * 0.85 }]} enter enabled={motion && !seen.ecosystem} delay={140}>
-            <HeroField enabled={motion && !!visible.top}>
-              <Image source={require('../../assets/living-intelligence.jpg')} style={s.heroImage} resizeMode="cover"
-                accessible accessibilityLabel="Dark bronze sculpture in profile illuminated by golden neural filaments" />
-            </HeroField>
-            <View style={s.artCaption}>
-              <Label light>The living intelligence</Label>
-              {!reducedMotion && <Pressable accessibilityRole="button" accessibilityLabel={paused ? 'Resume motion' : 'Pause motion'}
-                aria-pressed={paused} onPress={() => setPaused(!paused)} style={s.motionToggle}>
-                <Text style={s.motionText}>{paused ? 'Resume motion' : 'Pause motion'}</Text>
-              </Pressable>}
             </View>
           </MotionPanel>
+          <MotionPanel style={[s.fact, wide && s.factDesktop]} enter enabled={motion} delay={420}>
+            <Text style={s.factNumber}>8</Text>
+            <Copy style={s.factBody}>Life stages in one ecosystem, from age 3 to 60+</Copy>
+            <Text style={s.factCredit}>Built by the Aaruchudar team</Text>
+          </MotionPanel>
+          <View style={s.heroTools}>
+            <Pressable accessibilityRole="button" onPress={() => go('ecosystem')} style={s.motionToggle}>
+              <Text style={s.motionText}>Scroll to explore ↓</Text>
+            </Pressable>
+            {!reducedMotion && <Pressable accessibilityRole="button" onPress={() => setPaused(!paused)} style={s.motionToggle}>
+              <Text style={s.motionText}>{paused ? 'Resume motion' : 'Pause motion'}</Text>
+            </Pressable>}
+          </View>
         </View>
         <View style={s.trust}>
           {['Built by the Aaruchudar team', 'Age-appropriate by design', 'Not a diagnostic tool', 'Science-informed'].map(item => <Text key={item} style={s.trustText}>{item}</Text>)}
@@ -184,14 +192,14 @@ export default function Landing() {
       </View></View>
 
       {band('learn', <View style={s.stack}>
-        <Label>Learn</Label><Heading size={titleSize}>Grounded in science.</Heading>
+        <Label light>Learn</Label><Heading light size={titleSize}>Grounded in science.</Heading>
         <View style={[s.cards, medium && s.row]}>{science.map(([title, body]) => <View key={title} style={[s.card, s.flex]}>
-          <Heading size={30}>{title}</Heading><Copy>{body}</Copy>
+          <Heading light size={30}>{title}</Heading><Copy light>{body}</Copy>
         </View>)}</View>
         <Atlas motion={motion} visible={!!visible.learn} row={medium} />
         <Neuroplasticity motion={motion} visible={!!visible.learn} row={medium} />
-        <View style={s.actions}><Action label="Read our research standards" href="/detail/research" /><Action label="Explore brain health" href="/detail/learn" mode="plain" /></View>
-      </View>, s.sage)}
+        <View style={s.actions}><Action label="Read our research standards" href="/detail/research" mode="light" /><Action label="Explore brain health" href="/detail/learn" mode="light" /></View>
+      </View>, s.dark)}
 
       {band('audiences', <View style={s.stack}>
         <Label>For you</Label><Heading size={titleSize}>Who we work with.</Heading>
@@ -242,25 +250,36 @@ function AgeProgress({ stage, motion }: { stage: number; motion: boolean }) {
 const s = StyleSheet.create({
   safe: { backgroundColor: c.paper, flex: 1 },
   wrap: { width: '100%', maxWidth: 1560, alignSelf: 'center' },
-  header: { minHeight: 76, borderBottomColor: c.line, borderBottomWidth: 1, alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row', gap: 10 },
+  header: { minHeight: 76, alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row', gap: 10 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 },
-  wordmark: { fontFamily: serif, fontSize: 32, color: c.ink, letterSpacing: -1.5 },
+  wordmark: { fontFamily: sans, fontSize: 24, color: c.ink, fontWeight: '700', letterSpacing: -0.7 },
   logo: { borderWidth: 1, borderColor: c.forest, borderRadius: 30, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   logoInner: { borderWidth: 1, borderColor: c.forest, borderRadius: 30, width: 17, height: 22, transform: [{ rotate: '36deg' }] },
-  navigation: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  navigation: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  navPill: { borderRadius: 36, backgroundColor: '#F1F1F2', paddingHorizontal: 13, paddingVertical: 2 },
   navItem: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
   navText: { color: c.forest, fontSize: 13, fontWeight: '600' },
   menu: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: c.line },
-  hero: { gap: 32, alignItems: 'stretch', paddingVertical: 24 },
-  heroCopy: { minWidth: 0, gap: 18, justifyContent: 'center', paddingVertical: 22 },
-  heroTitle: { letterSpacing: -3.4 },
-  heroItalic: { fontStyle: 'italic', color: c.forest },
-  heroLead: { fontSize: 19, lineHeight: 29, maxWidth: 385 },
-  heroArt: { width: Platform.OS === 'web' ? undefined : 'auto', backgroundColor: c.night, overflow: 'hidden', borderRadius: 6, justifyContent: 'flex-end' },
-  heroImage: { ...StyleSheet.absoluteFill, width: "100%", height: "100%" },
-  artCaption: { paddingHorizontal: 20, paddingVertical: 12, minHeight: 68, backgroundColor: '#102019E6', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  motionToggle: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 9, borderColor: '#A59576', borderWidth: 1, borderRadius: 4 },
-  motionText: { color: c.paper, fontSize: 11, fontWeight: '700' },
+  hero: { gap: 14, paddingTop: 39, paddingBottom: 21, overflow: 'hidden' },
+  heroDesktop: { minHeight: 760, paddingTop: 45, justifyContent: 'flex-start' },
+  heroTitle: { fontFamily: sans, fontWeight: '200', letterSpacing: -3 },
+  subtitleRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 5 },
+  subtitle: { fontSize: 13, color: '#41484D' },
+  rule: { height: 1, flex: 1, backgroundColor: '#676F74' },
+  heroArt: { width: '100%', maxWidth: 470, alignSelf: 'center', height: 325, overflow: 'hidden' },
+  heroArtTablet: { height: 420 },
+  heroArtDesktop: { position: 'absolute', bottom: 0, height: 620, width: '56%', maxWidth: 680 },
+  heroCopy: { gap: 12, backgroundColor: '#FDFDFB' },
+  heroCopyDesktop: { position: 'absolute', bottom: 145, left: 0, width: '24%', backgroundColor: 'transparent' },
+  heroLead: { fontSize: 20, lineHeight: 28, color: '#20292D' },
+  fact: { borderRadius: 20, backgroundColor: c.sage, padding: 20, gap: 5, marginTop: 8 },
+  factDesktop: { position: 'absolute', bottom: 50, right: 0, width: '22%', maxWidth: 315 },
+  factNumber: { fontFamily: sans, fontSize: 51, fontWeight: '300', lineHeight: 56, color: c.ink },
+  factBody: { color: '#283B2D' },
+  factCredit: { fontSize: 12, fontWeight: '700', color: c.ink, borderTopColor: '#B8D0B0', borderTopWidth: 1, marginTop: 7, paddingTop: 9 },
+  heroTools: { flexDirection: 'row', flexWrap: 'wrap', gap: 15, marginTop: 'auto', alignSelf: 'flex-start' },
+  motionToggle: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 2 },
+  motionText: { color: '#515B60', fontSize: 12, fontWeight: '600' },
   progressTrack: { position: 'absolute', top: 0, left: 0, right: 0, height: 3, zIndex: 5 },
   progressLine: { height: '100%', width: '100%', backgroundColor: c.gold, transformOrigin: 'left center' },
   ageTrack: { height: 2, backgroundColor: '#53695E', marginTop: 2 },
@@ -269,11 +288,11 @@ const s = StyleSheet.create({
   trust: { borderTopColor: c.line, borderTopWidth: 1, flexDirection: 'row', flexWrap: 'wrap', columnGap: 28, rowGap: 9, paddingVertical: 19 },
   trustText: { color: c.forest, fontSize: 12, fontWeight: '600' },
   band: { width: '100%' },
-  stack: { paddingVertical: 57, gap: 16 },
-  split: { paddingVertical: 64, gap: 28, alignItems: 'stretch' },
+  stack: { paddingVertical: 84, gap: 20 },
+  split: { paddingVertical: 88, gap: 28, alignItems: 'stretch' },
   flex: { flex: 1, minWidth: 0 },
   row: { flexDirection: 'row' },
-  sage: { backgroundColor: c.sage },
+  sage: { backgroundColor: '#F1F1F2' },
   dark: { backgroundColor: c.night },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 },
   option: { minHeight: 46, borderColor: '#A6B8AC', borderWidth: 1, borderRadius: 4, paddingHorizontal: 14, paddingVertical: 9, justifyContent: 'center' },
@@ -281,7 +300,7 @@ const s = StyleSheet.create({
   active: { backgroundColor: c.forest, borderColor: c.forest },
   activeText: { color: '#FFF' },
   product: { backgroundColor: c.night, overflow: 'hidden', borderRadius: 6 },
-  productArt: { minHeight: 275, backgroundColor: '#1C352D' },
+  productArt: { minHeight: 315, backgroundColor: '#19242C' },
   panelContent: { padding: 28, gap: 14 },
   darkOption: { borderColor: '#81968B' },
   lightText: { color: '#E6EDE4' },

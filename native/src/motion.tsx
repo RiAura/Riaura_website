@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, Line, Path, RadialGradient, Stop } from 'react-native-svg';
 
 const useNativeDriver = Platform.OS !== 'web';
@@ -65,34 +65,6 @@ export function usePulse(enabled: boolean, duration: number) {
     return () => loop.stop();
   }, [duration, enabled, phase]);
   return phase;
-}
-
-const stars = Array.from({ length: 57 }, (_, i) => ({
-  x: (i * 137.51) % 400,
-  y: 10 + (i * 83.283) % 335,
-  r: i % 9 === 0 ? 1.7 : 0.75,
-}));
-
-export function HeroField({ enabled, children }: { enabled: boolean; children: ReactNode }) {
-  const phase = usePulse(enabled, 3900);
-  return <>
-    <Animated.View style={[styles.fill, { transform: [{ scale: phase.interpolate({ inputRange: [0, 1], outputRange: [1, 1.075] }) }] }]}>{children}</Animated.View>
-    <View pointerEvents="none" aria-hidden accessible={false} style={styles.fill}>
-    <Animated.View testID="hero-field" style={[styles.fill, { opacity: enabled ? phase.interpolate({ inputRange: [0, 1], outputRange: [0.42, 0.94] }) : 0.62, transform: [{ translateY: phase.interpolate({ inputRange: [0, 1], outputRange: [0, -11] }) }] }]}>
-      <Svg width="100%" height="100%" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
-        <G fill="#E9C88D">
-          {stars.map(({ x, y, r }, i) => <Circle key={i} cx={x} cy={y} r={r} opacity={0.33 + (i % 5) * 0.1} />)}
-        </G>
-        <G stroke="#DFC088" strokeWidth={0.65} fill="none">
-          <Ellipse cx={205} cy={167} rx={154} ry={147} opacity={0.42} strokeDasharray="2 7" />
-          <Ellipse cx={205} cy={167} rx={177} ry={170} opacity={0.34} />
-          <Path d="M44 184 Q197 25 358 150 M72 302 Q256 339 369 176" opacity={0.44} strokeDasharray="3 5" />
-          <Path d="M19 34h24m-24 0v24M381 34h-24m24 0v24M19 346h24m-24 0v-24M381 346h-24m24 0v-24" opacity={0.65} />
-        </G>
-      </Svg>
-    </Animated.View>
-    </View>
-  </>;
 }
 
 const art = [
