@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "predeploy": "GITHUB_PAGES=true npm run build && node scripts/prepare-pages.mjs",
+    "predeploy": "npm run build && node scripts/prepare-pages.mjs",
     "deploy": "node scripts/publish-pages.mjs"
   },
   "dependencies": {

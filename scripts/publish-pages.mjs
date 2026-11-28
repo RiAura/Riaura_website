@@ -10,6 +10,7 @@ ghpages.publish(
   'dist',
   {
     dotfiles: true,
+    cname: 'riaura.ai',
     message: 'Deploy to GitHub Pages',
     ...(process.env.GITHUB_ACTIONS
       ? {
