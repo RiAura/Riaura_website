@@ -74,7 +74,6 @@ export default function Detail({ slug }: { slug: string }) {
   return <main className="layout-box" style={s.safe}>
       <View style={s.wrap}>
         <BrandMark/>
-        <Action label="RiAura home" href="/" mode="plain" />
         <Label>RiAura</Label>
         <Heading level={1} size={width >= 760 ? 68 : 43}>{title}</Heading>
         {slug === 'contact' && <>

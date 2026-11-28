@@ -119,9 +119,7 @@ export default function Landing() {
     </div>
       {band('top', <>
         <View style={s.header}>
-          <Pressable onClick={() => go('top')} aria-label="RiAura home" style={s.brand}>
-            <BrandMark/>
-          </Pressable>
+          <BrandMark onHome={() => go('top')}/>
           {width >= 1450 && wide ? <View style={[s.navigation, s.navPill]}>{navButtons}</View> : <View><Action label={menu ? 'Close menu' : 'Menu'} mode="plain" expanded={menu} onPress={() => setMenu(!menu)} /></View>}
           {wide && <View><Action label="Start your assessment" href="/detail/assessment" /></View>}
         </View>
@@ -249,7 +247,7 @@ export default function Landing() {
         <View style={s.actions}><Action label="Start your assessment" href="/detail/assessment" /><Action label="Talk to our team" href="/detail/contact" mode="plain" /></View>
       </View>)}
       {band('footer',<View style={s.stack}>
-        <BrandMark full/>
+        <BrandMark full onHome={() => go('top')}/>
         <Copy>Beyond Awakening. Rejuvenating an aura around you.</Copy>
         <View style={s.navigation}>{navButtons}</View>
         <View style={s.actions}><Action label="FAQ" href="/detail/faq" mode="plain" /><Action label="Contact" href="/detail/contact" mode="plain" /><Action label="My RiAura" href="/detail/my-riaura" mode="plain" /></View>
@@ -268,7 +266,6 @@ const s = styles({
   safe: { backgroundColor: c.paper, flex: 1 },
   wrap: { width: '100%', maxWidth: 1560, alignSelf: 'center' },
   header: { minHeight: 76, alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row', gap: 10 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 },
   navigation: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
   navPill: { borderRadius: 36, backgroundColor: '#F1F1F2', paddingHorizontal: 13, paddingVertical: 2 },
   navItem: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
