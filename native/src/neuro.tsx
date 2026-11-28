@@ -3,32 +3,40 @@ import { Animated, Image, Platform, Pressable, StyleSheet, Text, View } from 're
 import { MotionPanel, usePulse } from './motion';
 import { Copy, Heading, Label, palette as c } from './ui';
 
-const phases = [
-  ['Form', 'The brain is designed to adapt.', 'Experiences and learning can change how networks of brain cells communicate.'],
-  ['Strengthen', 'Practice can reinforce connections.', 'Repeated engagement can strengthen patterns of activity associated with a learned skill.'],
-  ['Reorganise', 'Learning can reshape a network.', 'Connections can change as we learn, adapt and respond to new experiences.'],
-] as const;
+import { neuroChapterAt, neuroChapters as phases, neuroLevels } from './neuro-content';
 
-export function Neuroplasticity({ motion, visible, row }: { motion: boolean; visible: boolean; row: boolean }) {
-  const [stage, setStage] = useState(0);
-  const [activated,setActivated]=useState(false);
-  const phase=usePulse(motion&&visible&&activated,3600);
-  const scale=phase.interpolate({inputRange:[0,1],outputRange:[1,1.07]});
+export function Neuroplasticity({ motion, visible, row, scrollProgress }: {
+  motion: boolean; visible: boolean; row: boolean; scrollProgress: number;
+}) {
+  const [selection, setSelection] = useState<number | null>(null);
+  const [replay, setReplay] = useState(0);
+  const [wasVisible, setWasVisible] = useState(visible);
+  if (visible !== wasVisible) {
+    setWasVisible(visible);
+    if (!visible) setSelection(null);
+  }
+
+  const scrollLevel = motion && visible ? scrollProgress : 0;
+  const stage = selection ?? neuroChapterAt(scrollLevel);
+  const level = selection === null ? scrollLevel : neuroLevels[selection];
+  const phase = usePulse(motion && visible && level > 0, 1200, replay);
+  const opacity = phase.interpolate({
+    inputRange: [0, 1],
+    outputRange: [.22 + level * .31, .22 + level * .78],
+  });
   const [, title, description] = phases[stage];
   return <View style={[s.card, row && s.row]}>
     <View style={s.diagram} accessible={false} aria-hidden pointerEvents="none">
-      <MotionPanel style={StyleSheet.absoluteFill} enabled={motion&&visible} trigger={stage}>
-        <Animated.View style={[StyleSheet.absoluteFill,{transform:[{scale}],opacity:activated?[.58,.82,1][stage]:.22}]}>
-          <Image source={require('../public/anatomy/neuron-microscopy.jpg')} resizeMode="cover" style={s.image}/>
-        </Animated.View>
-      </MotionPanel>
+      <Animated.View style={[StyleSheet.absoluteFill, { opacity: motion ? opacity : .22 + level * .78 }]}>
+        <Image source={require('../public/anatomy/neuron-microscopy.jpg')} resizeMode="cover" style={s.image}/>
+      </Animated.View>
     </View>
     <View style={s.content}>
       <Label light>Neuroplasticity</Label>
       <View style={s.controls}>
         {phases.map(([label], i) => <Pressable key={label} accessibilityRole="button" aria-pressed={stage === i}
           accessibilityState={Platform.OS === 'web' ? undefined : { selected: stage === i }}
-          onPress={() => {setStage(i);setActivated(true)}} style={[s.choice, stage === i && s.selected]}>
+          onPress={() => { setSelection(i); setReplay(count => count + 1); }} style={[s.choice, stage === i && s.selected]}>
           <Text style={[s.name, stage === i && s.selectedName]}>{label}</Text>
         </Pressable>)}
       </View>

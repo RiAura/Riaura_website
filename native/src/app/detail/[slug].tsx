@@ -94,7 +94,7 @@ export default function Detail() {
           <Copy>RiAura experiences support awareness and engagement. They are not a substitute for medical diagnosis, psychological evaluation or professional healthcare.</Copy>
         </>}
         {slug === 'assessment' && <View style={s.callout}>
-          <Label>Assessment availability</Label>
+          <Label>RiAura Assessment availability</Label>
           {assessmentUrl?.startsWith('https://') ? <Action label="Take the assessment" href={assessmentUrl as `https://${string}`} /> :
             <><Copy>Online assessment access has not been configured here. Contact the RiAura team for availability.</Copy><Action label="Ask about assessment access" href="/detail/contact" /></>}
           <Action label="View a sample Cognitive Passport" href="/detail/passport" mode="plain" />
@@ -107,7 +107,7 @@ export default function Detail() {
           <Copy>Decision-making · Choose among response options.</Copy>
           <Copy>Reasoning · Identify patterns and relationships.</Copy>
           <Copy>Context to consider · Sleep, environment and familiarity with the format can affect a session.</Copy>
-          <Action label="Assessment details" href="/detail/assessment" mode="plain" />
+          <Action label="RiAura Assessment details" href="/detail/assessment" mode="plain" />
         </View>}
         {slug==='my-riaura'?<MyRiAura wide={width>=760}/>:entry?.blocks.map((block, i) => {
           if (slug === 'faq' && block.includes('? ')) {

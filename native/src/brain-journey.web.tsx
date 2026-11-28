@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
+import { createBrainMaterial } from './brain-material.web';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import './brain-journey.css';
 
@@ -38,19 +39,23 @@ export function BrainJourney({motion,children}:{motion:boolean;visible?:boolean;
     if(!el||!wrapper||!viewport)return;
     let renderer:THREE.WebGLRenderer;
     try{renderer=new THREE.WebGLRenderer({canvas:el,alpha:true,antialias:true})}
-    catch{setInteractive(true);return}
+    catch {
+      const fallback = requestAnimationFrame(() => setInteractive(true));
+      return () => cancelAnimationFrame(fallback);
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
     renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(45,1,.01,100);camera.position.set(0,.05,5.6);
     const position=new THREE.Vector3(),look=new THREE.Vector3(0,.05,0),direction=new THREE.Vector3(0,0,-1);
     camera.lookAt(look);
-    scene.add(new THREE.HemisphereLight(0xa4d5f8,0x14243b,1.7));
-    for(const [x,y,z,power,color] of [[3,3,4,3.8,0x7cc8ff],[-4,1,1,2,0x7958ed],[0,-2,-3,3,0x60dcd5]]){
+    scene.add(new THREE.HemisphereLight(0xc4e8ed,0x253040,1.7));
+    for(const [x,y,z,power,color] of [[3,3,4,3.8,0xcceef9],[-4,1,1,2,0x9a8aba],[0,-2,-3,3,0x7dd5ca]]){
       const light=new THREE.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light);
     }
     const group=new THREE.Group();group.rotation.y=Math.PI*.38;scene.add(group);
-    const surface=new THREE.MeshPhysicalMaterial({color:0x266ba1,metalness:.42,roughness:.28,clearcoat:.64,clearcoatRoughness:.17,emissive:0x142e51,emissiveIntensity:.25,transparent:true});
+    const surface=createBrainMaterial();
+    surface.transparent=true;
     const wire=new THREE.MeshBasicMaterial({color:0x91c9e8,wireframe:true,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
     const particleGeometry=new THREE.BufferGeometry(),particlePositions=new Float32Array(1800);
     for(let i=0;i<particlePositions.length;i+=3){particlePositions[i]=Math.sin(i*13.71)*4;particlePositions[i+1]=Math.sin(i*8.45)*2.7;particlePositions[i+2]=Math.sin(i*4.32)*5}
@@ -67,7 +72,7 @@ export function BrainJourney({motion,children}:{motion:boolean;visible?:boolean;
       if(Math.abs(current-target.current)<.0003)current=target.current;
       const cameraProgress=active?clamp(current/.74):1;
       cameraPath(cameraProgress,position);
-      const fit=Math.max(1,.62/camera.aspect);
+      const fit=Math.max(1,.74/camera.aspect);
       position.z*=1+(fit-1)*smooth(cameraProgress,.82,1);
       camera.position.lerp(position,active?1-Math.exp(-5.5*dt):1);
       if(camera.position.distanceTo(position)<.002)camera.position.copy(position);

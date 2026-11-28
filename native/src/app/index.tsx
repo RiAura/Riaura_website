@@ -3,10 +3,11 @@ import { Head } from 'expo-router/head';
 import type { Metadata } from 'expo-router/server';
 import { Animated, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type ViewStyle, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { audiences, journey, science, stages } from '../content';
+import { audiences, journey, products, science, stages } from '../content';
 import { Action, Copy, Heading, Label, palette as c, sans } from '../ui';
 import { MotionPanel, useReducedMotion, type MotionVariant } from '../motion';
 import { ProductPathways } from '../product-pathways';
+import { clampNeuroProgress } from '../neuro-content';
 import { Neuroplasticity } from '../neuro';
 import { Atlas } from '../atlas';
 import details from '../details.json';
@@ -22,7 +23,7 @@ export function generateMetadata(): Metadata {
   return { title, description };
 }
 
-const nav = [['Ecosystem', 'ecosystem'], ['RiAura Assessment', 'products'], ['RiAura Labs', 'products'], ['RiAura View', 'products'], ['RiAura Gym', 'products'], ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
+const nav = [['Ecosystem', 'ecosystem'], ...products.map(({ name }) => [name, 'products'] as const), ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
 type Section = 'top' | 'brainJourney' | 'neuro' | 'journey' | 'guide' | 'cta' | 'footer' | typeof nav[number][1];
 const sectionMotion:Partial<Record<Section,MotionVariant>>={
   ecosystem:'left',age:'scale',journey:'rise',learn:'settle',audiences:'right',events:'fade',about:'scale',guide:'rise',cta:'settle',footer:'fade',
@@ -38,6 +39,7 @@ export default function Landing() {
   const [menu, setMenu] = useState(false);
   const [paused, setPaused] = useState(false);
   const [nativeJourneyOffset,setNativeJourneyOffset]=useState(0);
+  const [nativeNeuroProgress, setNativeNeuroProgress] = useState(0);
   const reducedMotion = useReducedMotion();
   const motion = !reducedMotion && !paused;
   const [progress] = useState(() => new Animated.Value(0));
@@ -59,6 +61,12 @@ export default function Landing() {
     const brainSection=sections.current.brainJourney;
     if(Platform.OS!=='web'&&brainSection){
       setNativeJourneyOffset(Math.max(0,Math.min(Math.max(0,brainSection.height-height),y-brainSection.y)));
+    }
+    const neuroSection = sections.current.neuro;
+    if (Platform.OS !== 'web' && neuroSection) {
+      const entered = y + height - neuroSection.y;
+      const inSection = entered > 0 && y < neuroSection.y + neuroSection.height;
+      setNativeNeuroProgress(inSection ? clampNeuroProgress((entered - height * .22) / (height * .85)) : 0);
     }
     progress.setValue(Math.max(0, Math.min(1, y / Math.max(1, contentSize.height - height))));
     const next: Partial<Record<Section, boolean>> = {};
@@ -245,7 +253,7 @@ export default function Landing() {
       </View>, s.dark)}
 
       <View nativeID="neuro" onLayout={event=>{sections.current.neuro=event.nativeEvent.layout;}}>
-        <Neuroplasticity motion={motion} visible={!!visible.neuro} row={medium}/>
+        <Neuroplasticity scrollProgress={nativeNeuroProgress} motion={motion} visible={!!visible.neuro} row={medium}/>
       </View>
 
       {band('audiences', <View style={s.stack}>

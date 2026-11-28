@@ -1,7 +1,7 @@
 export const products = [
   { name: 'RiAura Assessment', verb: 'Understand', status: 'See launch status', description: 'Explore attention, memory, reasoning and decision-making through a proprietary framework.', detail: 'assessment' },
   { name: 'RiAura Labs', verb: 'Engage', status: 'In development', description: 'Handcrafted games and cognitive workouts that feel like play, rather than exams.', detail: 'labs' },
-  { name: 'RiAura View', verb: 'Observe', status: 'Wearable concept · In development', description: 'A spectacles-based wearable concept for everyday patterns in attention-related tasks, sleep and HRV.', detail: 'lens' },
+  { name: 'RiAura View', verb: 'Observe', status: 'Wearable concept · In development', description: 'A wearable device to measure cognitive abilities like attention. It is designed for everyday use in work and leisure activities.', detail: 'lens' },
   { name: 'RiAura Gym', verb: 'Integrate', status: '18+ · In development', description: 'Movement, coordination and cognitive engagement in one interactive gym environment.', detail: 'gym' },
 ] as const;
 

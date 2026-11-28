@@ -33,8 +33,8 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
     const center = new THREE.Vector3(0,7,0);
     const scene = new THREE.Scene();
     const model = new THREE.Group();
-    scene.add(model, new THREE.HemisphereLight(0xfff4ed, 0x748ba3, 1.7));
-    for (const [x,y,z,power,color] of [[16,28,20,2.65,0xfff0df],[-14,16,-14,2.05,0xc5e3ff],[8,-9,16,.5,0xffd3be]]) {
+    scene.add(model, new THREE.HemisphereLight(0xfaf3ea, 0x93bac4, 1.55));
+    for (const [x,y,z,power,color] of [[16,28,20,2.65,0xfff0df],[-14,16,-14,2.05,0xc6ebef],[8,-9,16,.5,0xffd3be]]) {
       const light = new THREE.DirectionalLight(color, power);
       light.position.set(x,y,z); scene.add(light);
     }
@@ -102,7 +102,7 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
           texture.colorSpace = THREE.SRGBColorSpace;
           textures.set(name,texture);
         }
-        const mat = new THREE.MeshStandardMaterial({map:textures.get(name),roughness:0.64,metalness:0.025,transparent:part<3 || part>=6, opacity:part>=6?0:1, side:THREE.FrontSide});
+        const mat = new THREE.MeshStandardMaterial({map:textures.get(name),roughness:0.54,metalness:0.035,transparent:part<3 || part>=6, opacity:part>=6?0:1, side:THREE.FrontSide});
         const weights = {value:regions.map((_,k) => Number(k===settings.current.index))};
         mat.userData.weights = weights;
         mat.customProgramCacheKey = () => mask ? 'cortex' : 'region-'+part;
@@ -117,8 +117,8 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
             : part>=6 ? `vec3 atlasTint=accents[${part===6?0:part===7?1:2}];`
             : `vec3 atlasTint=mix(base,accents[${part===2?4:5}],weights[${part===2?4:5}]);`;
           shader.fragmentShader = 'uniform float weights[6]; uniform vec3 accents[6]; uniform sampler2D regionMask;\n'+shader.fragmentShader.replace('#include <map_fragment>',
-            '#include <map_fragment>\n vec3 base=vec3(.60,.40,.35); '+tint+
-            '\n float tone=dot(diffuseColor.rgb,vec3(.299,.587,.114)); diffuseColor.rgb=atlasTint*(.37+tone*.90);');
+            '#include <map_fragment>\n vec3 base=vec3(.55,.47,.43); '+tint+
+            '\n float tone=dot(diffuseColor.rgb,vec3(.299,.587,.114)); diffuseColor.rgb=atlasTint*(.42+tone*.92);');
         };
         const mesh = new THREE.Mesh(geometry,mat);
         if(part>=6) mesh.visible=false;
@@ -135,7 +135,7 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
     };
   }, []);
 
-  return <div style={{position:'absolute',inset:0, background:'radial-gradient(ellipse at 48% 44%,#344958 0%,#243642 46%,#15232e 86%)'}}>
+  return <div style={{position:'absolute',inset:0, background:'radial-gradient(ellipse at 48% 44%,#38525d 0%,#273e49 46%,#162532 86%)'}}>
     {!ready && <img alt="" src={'/anatomy/view-'+(inside?'inside':index)+'.png'} style={{width:'100%',height:'100%',objectFit:'contain',filter:'brightness(1.15) saturate(1.22)',transform:zoom&&!inside?'scale(1.65)':'none',transition:animate?'transform .65s ease':'none'}}/>}
     <canvas ref={canvas} data-testid="atlas-canvas" data-ready={ready} aria-hidden="true"
       style={{display:'block',position:'absolute',inset:0,width:'100%',height:'100%',cursor:ready?'grab':'default',touchAction:'pan-y'}}

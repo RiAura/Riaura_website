@@ -1,11 +1,11 @@
-.brain-journey{height:620vh;position:relative;background:#080f1e;color:#f7f3e9}
-.brain-journey-stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;background:#080f1e}
-.brain-journey-visual{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 62% 48%,#1b3a62,#080f1e 76%)}
-.brain-journey-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#25436b44,transparent 68%);pointer-events:none}
+.brain-journey{height:620vh;position:relative;background:#0b1420;color:#f7f3e9}
+.brain-journey-stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate;background:#0b1420}
+.brain-journey-visual{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 62% 48%,#23424f,#0b1420 76%)}
+.brain-journey-visual::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#38516a44,transparent 68%);pointer-events:none}
 .brain-journey-visual canvas,.brain-journey-visual img{position:absolute;width:100%;height:100%;inset:0;display:block;pointer-events:none}
 .brain-journey-visual .brain-journey-head{object-fit:cover;object-position:center 36%;transform-origin:50% 33%;will-change:transform,opacity}
 .brain-journey-visual .brain-journey-neural{object-fit:cover;opacity:0;will-change:transform,opacity}
-.brain-journey-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,#060d1966 100%),linear-gradient(0deg,#080f1e66 0%,transparent 22%)}
+.brain-journey-visual::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 46%,#080e1a66 100%),linear-gradient(0deg,#0b142066 0%,transparent 22%)}
 .brain-journey-products{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;will-change:opacity,transform}
 .brain-journey-products[data-interactive=true]{opacity:1;pointer-events:auto}
 .brain-journey-copy{position:absolute;left:clamp(24px,6vw,120px);bottom:24vh;width:min(630px,48vw);z-index:2}
@@ -25,7 +25,7 @@
  .brain-journey-copy{left:20px;right:20px;width:auto;bottom:25vh}
  .brain-journey-copy h2{font-size:clamp(32px,8.5vw,46px);margin:10px 0}
  .brain-journey-visual .brain-journey-head{object-position:center;transform-origin:50% 34%;mask-image:none}
- .brain-journey-visual::after{background:radial-gradient(ellipse at center,transparent 45%,#060d1966 100%)}
+ .brain-journey-visual::after{background:radial-gradient(ellipse at center,transparent 45%,#080e1a66 100%)}
  .brain-journey-controls{left:20px;right:20px;bottom:4vh}
  .brain-journey-stops{gap:5px}.brain-journey-stops button{padding:7px 10px;font-size:12px}
  .brain-journey-still .brain-journey-stage{height:85vh;min-height:670px}

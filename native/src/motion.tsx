@@ -66,7 +66,7 @@ export function MotionPanel({ children, enabled, trigger, delay = 0, enter = fal
   }]}>{children}</Animated.View>;
 }
 
-export function usePulse(enabled: boolean, duration: number) {
+export function usePulse(enabled: boolean, duration: number, replay = 0) {
   const [phase] = useState(() => new Animated.Value(0));
   useEffect(() => {
     phase.setValue(0);
@@ -78,7 +78,7 @@ export function usePulse(enabled: boolean, duration: number) {
     ]));
     loop.start();
     return () => loop.stop();
-  }, [duration, enabled, phase]);
+  }, [duration, enabled, phase, replay]);
   return phase;
 }
 

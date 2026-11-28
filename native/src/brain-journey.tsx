@@ -10,7 +10,7 @@ export function BrainJourney({motion,offset=0}:{motion:boolean;visible?:boolean;
   const progress=travelHeight?clamp(offset/travelHeight):0;
   const zoom=smooth(progress,0,.58);
   const neuralOpacity=smooth(progress,.27,.63)*(1-smooth(progress,.91,1)*.74);
-  return <View style={{height:height+travelHeight,backgroundColor:'#080f1e'}}>
+  return <View style={{height:height+travelHeight,backgroundColor:'#0b1420'}}>
     <View style={[styles.stage,{height,top:Math.min(offset,travelHeight)}]} accessible accessibilityLabel="Journey through the brain">
       <Image source={require('../public/anatomy/head-journey.jpg')} resizeMode="cover"
         style={[styles.image,{opacity:1-smooth(progress,.25,.60),transform:[{translateY:zoom*height*.1},{scale:1+zoom*2.3}]}]}/>
@@ -20,6 +20,6 @@ export function BrainJourney({motion,offset=0}:{motion:boolean;visible?:boolean;
   </View>
 }
 const styles=StyleSheet.create({
-  stage:{position:'absolute',left:0,right:0,overflow:'hidden',backgroundColor:'#080f1e'},
+  stage:{position:'absolute',left:0,right:0,overflow:'hidden',backgroundColor:'#0b1420'},
   image:{...StyleSheet.absoluteFill,width:'100%',height:'100%'},
 });

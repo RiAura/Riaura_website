@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { createBrainMaterial } from './brain-material.web';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { products } from './content';
 import { ProductVisual } from './product-visual';
@@ -28,11 +29,11 @@ function PathwayBrain({motion}:{motion:boolean}){
     renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(36,1,.1,50);camera.position.set(0,.1,4.6);camera.lookAt(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xa4d5f8,0x14243b,2.1));
-    for(const [x,y,z,power,color] of [[3,3,4,4,0x7cc8ff],[-4,1,1,3,0x4969ee],[0,-2,-3,2,0x60dcd5]]){
+    scene.add(new THREE.HemisphereLight(0xc4e8ed,0x253040,2.1));
+    for(const [x,y,z,power,color] of [[3,3,4,4,0xcceef9],[-4,1,1,3,0x9a8aba],[0,-2,-3,2,0x7dd5ca]]){
       const light=new THREE.DirectionalLight(color,power);light.position.set(x,y,z);scene.add(light);
     }
-    const material=new THREE.MeshPhysicalMaterial({color:0x245c86,metalness:.42,roughness:.26,clearcoat:.65,clearcoatRoughness:.18,emissive:0x173853,emissiveIntensity:.3});
+    const material=createBrainMaterial();
     const group=new THREE.Group();group.rotation.y=Math.PI*.38;scene.add(group);
     let model:THREE.Group|undefined,disposed=false,visible=false,frame=0,last=0;
     const render=(time:number)=>{
