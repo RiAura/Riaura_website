@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { createBrainMaterial } from './brain-material.web';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { publicPath } from './paths';
 import './brain-journey.css';
 
 const clamp=(n:number)=>Math.max(0,Math.min(1,n));
@@ -110,7 +111,7 @@ export function BrainJourney({motion,children}:{motion:boolean;children?:ReactNo
       target.current=clamp(-rect.top/Math.max(1,rect.height-viewport.clientHeight));request();
     };
     document.addEventListener('scroll',scroll,true);
-    new GLTFLoader().load('/anatomy/journey-brain.glb',gltf=>{
+    new GLTFLoader().load(publicPath('/anatomy/journey-brain.glb'),gltf=>{
       if(disposed){gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose()});return}
       solid=gltf.scene;const bounds=new THREE.Box3().setFromObject(solid),scale=1.65/Math.max(bounds.getSize(new THREE.Vector3()).y,.01);
       solid.position.copy(bounds.getCenter(new THREE.Vector3()).multiplyScalar(-scale));solid.scale.setScalar(scale);
@@ -124,7 +125,7 @@ export function BrainJourney({motion,children}:{motion:boolean;children?:ReactNo
     <div ref={stage} className="brain-journey-stage">
       <div className="brain-journey-visual" aria-hidden="true">
         <canvas ref={canvas} data-testid="brain-journey-canvas" data-ready={ready}/>
-        <img ref={head} className="brain-journey-head" src="/anatomy/head-journey.jpg" alt="" style={{opacity:motion?1:0}}/>
+        <img ref={head} className="brain-journey-head" src={publicPath('/anatomy/head-journey.jpg')} alt="" style={{opacity:motion?1:0}}/>
       </div>
       <div ref={overlay} className="brain-journey-products" data-interactive={interactive} aria-hidden={!interactive} inert={!interactive}>{children}</div>
     </div>

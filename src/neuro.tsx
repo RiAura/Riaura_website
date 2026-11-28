@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { clampNeuroProgress as clamp, neuroChapterAt, neuroChapters as chapters, neuroLevels } from './neuro-content';
+import { publicPath } from './paths';
 import './neuro.web.css';
 
 const chapterPositions = [0, .5, .84] as const;
@@ -138,7 +139,7 @@ export function Neuroplasticity({ motion }: { motion: boolean }) {
   }, [interaction, motion, inView]);
 
   return <section ref={wrapper} className={'neural-story'+(!motion?' neural-story-still':'')} aria-label="Neuroplasticity">
-    <div ref={stageView} className="neural-stage">
+    <div ref={stageView} className="neural-stage" style={{ '--neuron-photo': `url("${publicPath('/anatomy/neuron-microscopy.jpg')}")` } as CSSProperties}>
       <canvas ref={canvas} aria-hidden="true" />
       <div className="neural-copy">
         <small>Neuroplasticity</small>

@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { products } from './content';
 import { ProductVisual } from './product-visual';
 import { productHighlights } from './product-pathways-content';
+import { publicPath } from './paths';
 import './product-pathways.css';
 
 const nodes=[
@@ -47,7 +48,7 @@ function PathwayBrain({motion}:{motion:boolean}){
     const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.position.z=4.6*Math.max(1,.87/camera.aspect);camera.updateProjectionMatrix();renderer.setSize(w,h,false);request()};
     const size=new ResizeObserver(resize);size.observe(el);
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;request()});observer.observe(el);
-    new GLTFLoader().load('/anatomy/journey-brain.glb',gltf=>{
+    new GLTFLoader().load(publicPath('/anatomy/journey-brain.glb'),gltf=>{
       if(disposed){gltf.scene.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose()});return}
       model=gltf.scene;const bounds=new THREE.Box3().setFromObject(model),scale=1.8/Math.max(bounds.getSize(new THREE.Vector3()).y,.01);
       model.position.copy(bounds.getCenter(new THREE.Vector3()).multiplyScalar(-scale));model.scale.setScalar(scale);
@@ -55,7 +56,7 @@ function PathwayBrain({motion}:{motion:boolean}){
     },undefined,()=>{});
     return()=>{disposed=true;cancelAnimationFrame(frame);size.disconnect();observer.disconnect();model?.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose()});material.dispose();renderer.dispose();wake.current=()=>{}};
   },[]);
-  return <div className="pathway-brain" aria-hidden="true">{!ready&&<img src="/anatomy/head-journey.jpg" alt=""/>}<canvas ref={canvas} data-testid="pathway-brain-canvas" data-ready={ready}/></div>
+  return <div className="pathway-brain" aria-hidden="true">{!ready&&<img src={publicPath('/anatomy/head-journey.jpg')} alt=""/>}<canvas ref={canvas} data-testid="pathway-brain-canvas" data-ready={ready}/></div>
 }
 
 export function ProductPathways({motion,selected,onSelect,onBack,embedded=false}:{motion:boolean;selected:number|null;onSelect:(index:number|null)=>void;onBack:()=>void;embedded?:boolean}){

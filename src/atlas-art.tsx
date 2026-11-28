@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { regions } from './atlas-model';
+import { publicPath } from './paths';
 
 const maps = ['cerebral_left', 'cerebral_right', 'external', 'brainstem', 'brainstem', 'brainstem','limbic','limbic','limbic'];
 const views = [0.35, 0.05, -0.08, -0.85, -0.55, -0.35];
@@ -83,7 +84,7 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
     visibility.observe(element);
     const loader = new THREE.TextureLoader();
     async function load() {
-      const response = await fetch('/anatomy/surfaces.bin',{signal:controller.signal});
+      const response = await fetch(publicPath('/anatomy/surfaces.bin'),{signal:controller.signal});
       if (!response.ok) throw Error('Missing atlas geometry');
       const buffer = await response.arrayBuffer();
       if (disposed) return;
@@ -95,10 +96,10 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
           geometry.setAttribute(key,new THREE.BufferAttribute(new Float32Array(buffer,cursor,n*stride),stride));
           cursor += n*stride*4;
         }
-        const mask = part < 2 ? loader.load('/anatomy/'+(part === 0 ? 'left' : 'right')+'-regions.png',wake) : null;
+        const mask = part < 2 ? loader.load(publicPath('/anatomy/'+(part === 0 ? 'left' : 'right')+'-regions.png'),wake) : null;
         if (mask) textures.set(name+'-regions', mask);
         if (!textures.has(name)) {
-          const texture = loader.load('/anatomy/'+name+'.webp',wake);
+          const texture = loader.load(publicPath('/anatomy/'+name+'.webp'),wake);
           texture.colorSpace = THREE.SRGBColorSpace;
           textures.set(name,texture);
         }
@@ -136,7 +137,7 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
   }, []);
 
   return <div style={{position:'absolute',inset:0, background:'radial-gradient(ellipse at 48% 44%,#38525d 0%,#273e49 46%,#162532 86%)'}}>
-    {!ready && <img alt="" src={'/anatomy/view-'+(inside?'inside':index)+'.png'} style={{width:'100%',height:'100%',objectFit:'contain',filter:'brightness(1.15) saturate(1.22)',transform:zoom&&!inside?'scale(1.65)':'none',transition:animate?'transform .65s ease':'none'}}/>}
+    {!ready && <img alt="" src={publicPath('/anatomy/view-'+(inside?'inside':index)+'.png')} style={{width:'100%',height:'100%',objectFit:'contain',filter:'brightness(1.15) saturate(1.22)',transform:zoom&&!inside?'scale(1.65)':'none',transition:animate?'transform .65s ease':'none'}}/>}
     <canvas ref={canvas} data-testid="atlas-canvas" data-ready={ready} aria-hidden="true"
       style={{display:'block',position:'absolute',inset:0,width:'100%',height:'100%',cursor:ready?'grab':'default',touchAction:'pan-y'}}
       onPointerDown={e=>{drag.current=e.clientX;e.currentTarget.setPointerCapture(e.pointerId);}}

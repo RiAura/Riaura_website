@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button, Text, css, styles as defineStyles, type Style } from './layout';
+import { publicPath } from './paths';
 
 export const palette = {
   paper: '#FDFDFB', ink: '#0E1418', forest: '#26363A', sage: '#E8F6E1',
@@ -33,7 +34,7 @@ export function Action({ label, href, onPress, mode = 'solid', expanded }: Actio
     <Text aria-hidden="true" style={[styles.arrow, mode !== 'solid' && styles.ink]}>{expanded === undefined ? '↗' : expanded ? '−' : '+'}</Text>
   </>;
   return href
-    ? <a href={href} className="layout-box layout-link" style={css(buttonStyle)}>{contents}</a>
+    ? <a href={publicPath(href)} className="layout-box layout-link" style={css(buttonStyle)}>{contents}</a>
     : <Button onClick={onPress} aria-expanded={expanded} style={buttonStyle}>{contents}</Button>;
 }
 
