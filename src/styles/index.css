@@ -1,8 +1,0 @@
-@import './fonts.css';
-@import './tailwind.css';
-@import './theme.css';
-@import './background.css';
-@import './hero-overlay.css';
-@import './section.css';
-
-html, body { height: 100%; margin: 0; }

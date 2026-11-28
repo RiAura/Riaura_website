@@ -1,0 +1,12 @@
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fdfdfb; color: #0e1418; font-family: "Helvetica Neue", Arial, sans-serif; }
+button, input, textarea { font: inherit; }
+.layout-box { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.layout-box > span { min-width: 0; }
+.layout-button { border: 0 solid transparent; padding: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.layout-link { text-decoration: none; }
+.layout-button:focus-visible, .layout-link:focus-visible { outline: 2px solid #b48945; outline-offset: 3px; }
+.product-visual { width: 100%; height: 100%; flex: 1; overflow: hidden; background: #172421; }
+.product-visual img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@keyframes product-image-breathe { to { transform: scale(1.07); } }
+.product-visual-motion { animation: product-image-breathe 5.8s ease-in-out infinite alternate; }
