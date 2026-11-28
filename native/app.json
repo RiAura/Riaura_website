@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.riaura.landing"
+    },
+    "android": {
+      "package": "com.riaura.landing"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/riaura-mark.png"
+    },
+    "icon": "./assets/riaura-mark.png",
+    "userInterfaceStyle": "light",
+    "name": "RiAura",
+    "slug": "riaura",
+    "scheme": "riaura",
+    "orientation": "default",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+@keyframes portrait-unveil {
+  from { clip-path: inset(0 100% 0 0); transform:scale(1.1); filter:brightness(.73) }
+  to { clip-path: inset(0); transform:scale(1);filter:brightness(1) }
+}
+@keyframes title-arrive {
+  from { clip-path: inset(0 0 100% 0); transform:translateY(20px) }
+  to { clip-path: inset(0); transform:translateY(0) }
+}
+@keyframes section-rise {
+  from { opacity:0; transform:translateY(36px); clip-path:inset(0 0 100% 0) }
+  to { opacity:1; transform:translateY(0); clip-path:inset(0) }
+}
+@keyframes section-sweep {
+  from { opacity:0; transform:translateX(-42px); clip-path:inset(0 100% 0 0) }
+  to { opacity:1; transform:none; clip-path:inset(0) }
+}
+@keyframes section-focus {
+  from {opacity:.1;transform:scale(.91) translateY(20px);filter:blur(5px)}
+  to {opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes section-soft {
+  from {opacity:0;transform:translateY(18px);filter:blur(3px)}
+  to {opacity:1;transform:none;filter:blur(0)}
+}
+@keyframes image-depth {
+  from { transform:scale(1.08) translateY(2%) }
+  to { transform:scale(1) translateY(-2%) }
+}
+@keyframes hero-orbit { to {transform:rotate(360deg)} }
+@keyframes hero-spark {0%,100%{opacity:.15;transform:translateY(7px) scale(.65)}50%{opacity:1;transform:translateY(-13px) scale(1.25)}}
+@keyframes hero-glow {0%,100%{filter:blur(12px)}50%{filter:blur(28px)}}
+@keyframes core-reveal {from{clip-path:inset(100% 0 0 0);opacity:0;transform:translateY(24px)}to{clip-path:inset(0);opacity:1;transform:none}}
+#core-hero {background:radial-gradient(ellipse at 52% 58%,#e9efd9 0%,#fbfaf7 53%,#fdfcf9 100%)}
+#core-hero [data-testid="hero-field"] {isolation:isolate}
+.core-portrait-web{position:relative;width:100%;height:100%;min-height:1px;flex:1;overflow:visible;isolation:isolate;display:block}
+.core-portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;z-index:2}
+.core-portrait-orbit{position:absolute;inset:12% 11%;border:1px dashed #b4c3ad;border-radius:50%;z-index:0}
+.core-portrait-halo{position:absolute;inset:20%;border-radius:50%;background:#dbeac5;filter:blur(22px);opacity:.5;z-index:0}
+.core-portrait-spark{position:absolute;width:6px;height:6px;background:#d8ad57;border-radius:50%;box-shadow:0 0 14px 3px #eac76b88;z-index:3;pointer-events:none}
+@keyframes core-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.025)}}
+#core-hero [data-testid="hero-halo"] {box-shadow:0 0 88px 30px #dbeac588;filter:blur(18px)}
+#core-hero [data-testid="hero-orbit"] {border-style:dashed}
+#core-hero [data-testid^="hero-spark-"] {box-shadow:0 0 14px 3px #eac76b88}
+@media (prefers-reduced-motion:no-preference) {
+  #riaura-motion #top [data-testid="hero-field"] { animation:core-reveal 1.7s cubic-bezier(.16,1,.3,1) both }
+  .core-portrait-motion .core-portrait-image{animation:core-float 8s ease-in-out infinite}
+  .core-portrait-motion .core-portrait-orbit{animation:hero-orbit 55s linear infinite}
+  .core-portrait-motion .core-portrait-halo{animation:hero-glow 7s ease-in-out infinite}
+  .core-portrait-motion .core-portrait-spark{animation:hero-spark 4.2s ease-in-out infinite}
+  #riaura-motion #core-hero [data-testid="hero-orbit"] {animation:hero-orbit 55s linear infinite}
+  #riaura-motion #core-hero [data-testid="hero-halo"] {animation:hero-glow 7s ease-in-out infinite}
+  #riaura-motion #core-hero [data-testid^="hero-spark-"] {animation:hero-spark 4.2s ease-in-out infinite}
+  #riaura-motion #core-hero [data-testid="hero-spark-1"] {animation-delay:-.7s}
+  #riaura-motion #core-hero [data-testid="hero-spark-2"] {animation-delay:-1.4s}
+  #riaura-motion #core-hero [data-testid="hero-spark-3"] {animation-delay:-2.1s}
+  #riaura-motion #core-hero [data-testid="hero-spark-4"] {animation-delay:-2.8s}
+  #riaura-motion #core-hero [data-testid="hero-spark-5"] {animation-delay:-3.5s}
+  #riaura-motion #top [role="heading"] { animation:title-arrive 1.35s cubic-bezier(.16,1,.3,1) both }
+  #riaura-motion :is([role="button"],a) {transition:background-color .32s,color .32s,border-color .32s,transform .32s}
+  #riaura-motion :is([role="button"],a):active { transform:scale(.97) }
+  @supports (animation-timeline: view()) {
+    #riaura-motion :is(#journey,#learn,#guide) [role="heading"] {
+      animation:section-rise linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 90%;
+    }
+    #riaura-motion :is(#ecosystem,#audiences) [role="heading"] {
+      animation:section-sweep linear both;animation-timeline:view();animation-range:entry 0% entry 85%;
+    }
+    #riaura-motion :is(#age,#about,#cta) [role="heading"] {
+      animation:section-focus linear both;animation-timeline:view();animation-range:entry 0% entry 85%;
+    }
+    #riaura-motion :is(#events,#footer) [role="heading"] {
+      animation:section-soft linear both;animation-timeline:view();animation-range:entry 0% entry 90%;
+    }
+    #riaura-motion #top [data-testid="hero-field"]:not(.core-portrait-web) img {
+      animation:image-depth linear both;
+      animation-timeline:view();
+      animation-range:exit 0% exit 95%;
+    }
+  }
+  @media (hover:hover) {
+    #riaura-motion :is([role="button"],a):hover {transform:translateY(-2px)}
+    #riaura-motion :is(a,[role="button"]) span:last-child {transition:transform .32s cubic-bezier(.16,1,.3,1)}
+    #riaura-motion :is(a,[role="button"]):hover span:last-child {transform:translateX(3px)}
+  }
+}

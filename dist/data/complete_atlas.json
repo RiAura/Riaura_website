@@ -1,0 +1,1022 @@
+[
+  {
+    "id": 1,
+    "name": "The Brain",
+    "label": "Brain",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Central Nervous System Command Center",
+    "headerText": "The Brain",
+    "detailsText": "<p style=\"font-size:0.86em;width:110%;\">Welcome to the brain, the command center of the human body. Weighing just three pounds, the brain controls everything from the beating of our hearts to the storage of our memories.</p>\n\t\t\t\t\t<p style=\"font-size:0.86em;width:110%;\">The brain contains about 86 billion neurons—specialized cells that communicate with each other using chemical and electrical signals. Groups of neurons link together—via long connections called axons—to form neural circuits, and these circuits are organized differently in discrete brain regions that carry out specific tasks.</p>\n\t\t\t\t\t<p style=\"font-size:0.86em;width:110%;\">Different regions in the brain interconnect to coordinate actions, like guiding motor skills using visual information. The brain also contains many more support cells known collectively as “glia”— which provide and maintain the optimal environment in which neurons can grow and interact.</p>",
+    "functions": [
+      "Consciousness & higher cognition",
+      "Sensory integration & perception",
+      "Autonomic life support regulation",
+      "Voluntary and involuntary motor control"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Right Cerebral Hemisphere",
+    "label": "Brain-cerebral_hemisphere-right",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Holistic, Spatial & Affective Processing",
+    "headerText": "Right Cerebral Hemisphere",
+    "detailsText": "<p>With rounded lobes and intricate folds, the cerebral cortex is the largest and most recognizable part of the brain. From perception to decision making, language, and consciousness, human experience lives here. There are about 16 billion neurons and 60 billion glia in the cerebral cortex, arranged into six layers that guide the development of useful neural circuits. These six layers of the cerebral cortex contain the cell bodies of neurons and constitute the brain’s signal processing “grey matter.“</p>",
+    "functions": [
+      "Visuospatial processing & geometry",
+      "Emotional & prosodic language interpretation",
+      "Holistic scene understanding",
+      "Creative synthesis & artistic cognition"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Left Cerebral Hemisphere",
+    "label": "Brain-cerebral_hemisphere-left",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Analytical, Sequential & Linguistic Engine",
+    "headerText": "Left Cerebral Hemisphere",
+    "detailsText": "<p>The cerebral cortex is divided into two nearly symmetric hemispheres, which are joined by a thick bridge of white tissue called the corpus callosum. Each hemisphere is comprised of four lobes containing discrete regions that carry out specific functions. Some functions are shared by redundant areas in both hemispheres, while other functions are focused in a single hemisphere.</p>",
+    "functions": [
+      "Linguistic syntax & grammar",
+      "Mathematical calculation & symbolic logic",
+      "Analytical sequential problem solving",
+      "Right-sided motor planning"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Frontal Lobe",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Executive Center & Voluntary Action",
+    "headerText": "Frontal Lobe",
+    "detailsText": "<p style=\"font-size:0.85em;\">The frontal lobe is the largest lobe of the cerebral cortex, and it is responsible for many of the behavioral traits that we consider uniquely human—including personality, decision making, and motor control. The frontal lobe makes sense of information about the environment, memories, and emotions, and it uses this information to make decisions. To accomplish this, the frontal lobe maintains connections to nearly every other part of the brain, filtering vast amounts of information to ensure we focus only on relevant information—without it, we wouldn’t have much of an attention span. The frontal lobe also provides us with working memory, which keeps relevant information available for a short period of time in order to make complex decisions.</p>",
+    "functions": [
+      "Executive planning & reasoning",
+      "Impulse inhibition & social judgment",
+      "Voluntary motor coordination",
+      "Working memory & goal prioritization"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Orbitofrontal Cortex",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-orbitofrontal_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "CORTEX · Anatomical Region",
+    "headerText": "Orbitofrontal Cortex",
+    "detailsText": "<p>The orbitofrontal cortex helps us understand the consequences of complex behaviors and adjust those behaviors to reach a specific, desired outcome, particularly in the context of social behavior. Problems in the orbitofrontal cortex have also been linked to depression.</p>\n<p><a href=\"~/link.aspx?_id=913A37CEC9524CA8B24B1F5EB4086B2B&amp;_z=z\" target=\"_blank\">Learn more</a> about the orbiofrontal cortex.&nbsp;</p>",
+    "functions": [
+      "Neural information processing & relay",
+      "Circuit-level synaptic integration",
+      "Biological homeostasis maintenance",
+      "Functional brain network connectivity"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Premotor Cortex",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-premotor_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Postural Control & Action Preparation",
+    "headerText": "Premotor Cortex",
+    "detailsText": "<p>The premotor cortex controls complex movements, like reaching or grasping with the hands, and it also helps control posture. In the spinal cord, signals from the premotor cortex combine with signals from the primary motor cortex to create unified and intentional motions. The premotor cortex also plays a role in decision-making, similar to the prefrontal cortex.</p>\n<p><a href=\"~/link.aspx?_id=431539F08C244B9A9AEBEAAE681701DB&amp;_z=z\" target=\"_blank\">Learn more</a> about the premotor cortex.</p>",
+    "functions": [
+      "Pre-movement trajectory modeling",
+      "Mirror neuron imitation processing",
+      "Spatial sensory-to-motor translation",
+      "Rhythmic movement synchronization"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Middle Frontal Gyrus",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-middle_frontal_gyrus",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Cognitive Control & Working Memory",
+    "headerText": "Middle Frontal Gyrus",
+    "detailsText": "<p>The middle frontal gyrus negotiates between our goal-directed behaviors and our reactions to external events, reconciling information from the orbitofrontal cortex with sensory information from the rest of the cerebral cortex.</p>",
+    "functions": [
+      "Top-down attentional focus",
+      "Working memory buffer",
+      "Contingency monitoring",
+      "Cognitive task switching"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Inferior Frontal Gyrus",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-inferior_frontal_gyrus",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Behavioral Inhibition & Linguistic Selection",
+    "headerText": "Inferior Frontal Gyrus",
+    "detailsText": "<p>The inferior frontal gyrus is responsible for response inhibition, or stopping a behavior when given an appropriate cue. The left inferior frontal gyrus is also the home of Broca’s area, which controls the production of language.</p>",
+    "functions": [
+      "Response inhibition (\"No-Go\" response)",
+      "Lexical selection",
+      "Action suppression",
+      "Emotional prosody integration"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Prefrontal Cortex",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-prefrontal_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Cognitive Volition & Social Architecture",
+    "headerText": "Prefrontal Cortex",
+    "detailsText": " <p>The prefrontal cortex grants us executive function, or the ability to make complex and socially mindful decisions. The prefrontal cortex must filter out unimportant sensations, focus our attention on the task at hand, and contextualize our decisions with memories of the past and predictions about how our behavior will influence the future. Behaviors and personality traits unique to humans often depend on the prefrontal cortex.</p>",
+    "functions": [
+      "Strategic foresight & risk evaluation",
+      "Complex problem solving",
+      "Emotional self-regulation",
+      "Moral and social reasoning"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Motor Cortex",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-motor_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Primary Somatotopic Motor Homunculus",
+    "headerText": "Motor Cortex",
+    "detailsText": "<p style=\"font-size:0.85em;width:110%;margin-left:-5%\">The primary motor cortex directs movement by controlling muscle contractions. In the 1930s, Wilder Penfield and Edwin Boldrey found electrical stimulation of small areas of the frontal lobes sparked movement. The researchers uncovered a map of motor control in this area vaguely corresponding to the layout of the human body. This map–called the homunculus–represents the density of brainpower assigned to controlling different of parts of the body. Those that require fine motor control and have dense nerve stimulation–like the hands and face–are huge, while parts of the body with less-precise motor control, like the legs and torso are much smaller. The primary motor cortex constantly communicates with the basal ganglia, the cerebellum, and areas of the cerebral cortex to ensure movements are intentional, precise, and coordinated with our sensory perception.</p>",
+    "functions": [
+      "Precise motor execution",
+      "Fine digit & facial movement",
+      "Efferent corticospinal projections",
+      "Muscle contraction sequence generation"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Broca's Area",
+    "label": "Brain-cerebral_hemisphere-frontal_lobe-brocas_area",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Speech Articulation & Syntax Production",
+    "headerText": "Broca's Area",
+    "detailsText": "<p style=\"font-size:0.85em;width:110%;margin-left:-5%\">Broca’s area is a small region of the inferior frontal gyrus necessary for the production and coordination of speech. In most people, it is only found in the dominant (left) hemisphere. It was made famous by Paul Broca, a 19th-century French surgeon who identified two patients who lost the ability to speak coherently following damage to this part of the brain. Patients with such “Broca’s aphasia” comprehend language but cannot use language to respond. Over a century of follow-up research has established that language production requires a complex network of brain regions in addition to Broca’s area. However, Broca’s work with these patients, along with insights from the work of Carl Wernicke on language comprehension, laid the groundwork for our current understanding of how specific functions are segregated into different regions of the brain.</p>",
+    "functions": [
+      "Speech motor programming",
+      "Grammatical and syntactic processing",
+      "Verbal working memory",
+      "Phonological transformation"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Occipital Lobe",
+    "label": "Brain-cerebral_hemisphere-occipital_lobe",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Visual Processing & Retinotopic Decoding",
+    "headerText": "Occipital Lobe",
+    "detailsText": "<p style=\"font-size:0.9em;width:110%;margin-left:-5%\">The occipital lobe decodes visual signals. This visual information arrives at the occipital lobe from the retina (in the eye) via the thalamus. While the retina bears some of the burden of detecting colors, edges, and movement in our field of vision, the occipital lobe informs us about where, how and what we are seeing. It tells us where a frisbee is, how we should react to it flying at our faces, and helps us recognize it as a frisbee. The primary visual cortex is the first part to receive visual information, and neurons in this area detect high-contrast edges and their orientations, and motion. This information is relayed through the rest of the occipital lobe, either up towards the parietal lobe for determining a response based on motion, or down towards the temporal lobe to recognize objects.</p>",
+    "functions": [
+      "Retinotopic spatial mapping",
+      "Orientation & edge extraction",
+      "Color and wavelength perception",
+      "Motion vector detection"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Primary Visual Cortex",
+    "label": "Brain-cerebral_hemisphere-occipital_lobe-primary_visual_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Striate Cortex (V1) & Early Visual Filters",
+    "headerText": "Primary Visual Cortex",
+    "detailsText": "<p style=\"font-size: 0.82em;width:110%;margin-left:-5%\">The primary visual cortex is the first part of the occipital lobe to receive visual information. Each neuron in the primary visual cortex receives information from both eyes working together to cover a specific portion of the visual field. Each side of the primary visual cortex processes information from the opposite half of the visual field—everything in the left half of your visual world is decoded by the right side of the brain and vice versa. Together, the collective activity of these neurons forms a complete map of the visual world. A disproportionately large amount of this map is devoted to information coming from the fovea, the area of the retina responsible for high visual acuity.</p>\n<p style=\"font-size: 0.82em;width:110%;margin-left:-5%\">From the primary visual cortex, visual information is relayed to other areas in the occipital, parietal, and temporal lobes for further processing.</p>",
+    "functions": [
+      "Binocular disparity & depth",
+      "High-contrast edge detection",
+      "Spatial frequency filtering",
+      "Foveal high-acuity parsing"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Parietal Lobe",
+    "label": "Brain-cerebral_hemisphere-pareital_lobe",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Somatosensory & Spatial Integration",
+    "headerText": "Parietal Lobe",
+    "detailsText": "<p style=\"font-size: 0.85em;width:110%;margin-left:-5%\">The parietal lobe integrates information from our senses to focus our attention on important things in the environment. It interprets our sense of touch (somatosensation) and monitors the relative position of the body and its limbs (proprioception). The parietal lobe also receives signals from the occipital lobe that reflect the location of objects in our visual field, which it reconciles with touch and body position to paint a realistic picture of our surroundings.</p>\n\t\t\t\t\t<p style=\"font-size: 0.85em;width:110%;margin-left:-5%\">The left and right halves of the parietal lobe are generally responsible for information coming from the respective opposite side of the body. Damage to the parietal lobe can lead to a strange phenomenon called hemi-neglect: people with hemi-neglect lose their higher-level awareness of objects or events that occur on one side of the body, even while their lower-level reflexes remain intact.</p>",
+    "functions": [
+      "Somatosensory integration (touch/pain)",
+      "Proprioceptive body schema",
+      "Visuospatial attention mapping",
+      "Mathematical & numerical cognition"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Inferior Parietal Lobule",
+    "label": "Brain-cerebral_hemisphere-pareital_lobe-inferior_parietal_lobule",
+    "className": "brain-group-subsection",
+    "category": "cerebrum",
+    "level": 2,
+    "subtitle": "CEREBRUM · Anatomical Region",
+    "headerText": "Inferior Parietal Lobule",
+    "detailsText": "<p>The inferior parietal lobule contributes to a wide variety of mental tasks, all of which arise from the parietal lobe’s many connections to other brain regions. Mathematical reasoning, language comprehension, and even the use of tools all depend on neural circuits in this region.</p>",
+    "functions": [
+      "Somatosensory touch & pain processing",
+      "Spatial awareness & navigation",
+      "Multisensory sensory integration",
+      "Mathematical & spatial calculation"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Superior Parietal Lobule",
+    "label": "Brain-cerebral_hemisphere-pareital_lobe-superior_parietal_lobule",
+    "className": "brain-group-subsection",
+    "category": "cerebrum",
+    "level": 2,
+    "subtitle": "Sensorimotor Calibration & Spatial Reaching",
+    "headerText": "Superior Parietal Lobule",
+    "detailsText": "<p>The superior parietal lobule reconciles visual information from the occipital lobe with the sense of touch from somatosensory cortex. It helps us identify objects by touch, sift through pieces of information held in working memory, and pay attention to events in the environment.</p>",
+    "functions": [
+      "Visually guided reaching",
+      "Object manipulation in space",
+      "Mental spatial rotation",
+      "Spatial working memory"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Precuneus",
+    "label": "Brain-cerebral_hemisphere-pareital_lobe-precuneus",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Default Mode Hub, Self-Awareness & Imagination",
+    "headerText": "Precuneus",
+    "detailsText": "<p>Located deep in the cerebral cortex, the precuneus evaded the interest of neuroscientists up until recently because of its tendency to be spared by stroke or head trauma. Modern brain imaging techniques reveal that the precuneus is involved in satisfyingly enigmatic functions—like imagination, self-consciousness, and reflecting on memories of past events.</p>",
+    "functions": [
+      "Autobiographical memory retrieval",
+      "First-person perspective taking",
+      "Visuospatial mental imagery",
+      "Conscious introspection"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Somatosensory Cortex",
+    "label": "Brain-cerebral_hemisphere-pareital_lobe-somatosensory_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Sensory Homunculus & Tactile Perception",
+    "headerText": "Somatosensory Cortex",
+    "detailsText": "<p style=\"font-size: 0.95em;\">The somatosensory cortex is the front-most portion of the parietal lobe, and it receives information from touch receptors (sensors) located throughout the body in the skin. Like the motor cortex, the somatosensory cortex is organized according to a distorted mapping of the human body, or homunculus. Areas of the skin with more touch receptors appeared larger in somatosensory cortex. Also like the motor cortex, Wilder Penfield and Edwin Boldrey discovered the somatosensory homunculus when they found patients had the sensation of being touched on certain areas of their bodies when small portions of the somatosensory cortex were activated with electricity.</p>\n<p style=\"font-size: 0.95em;\"><a href=\"~/link.aspx?_id=E4F165191C0A4F02BEA75E6F2E865EE8&amp;_z=z\" target=\"_blank\">Learn more</a> about the&nbsp;<span>somatosensory cortex.</span></p>",
+    "functions": [
+      "Two-point tactile discrimination",
+      "Thermal & nociceptive perception",
+      "Vibratory sensing",
+      "Body state feedback integration"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Temporal Lobe",
+    "label": "Brain-cerebral_hemisphere-temporal_lobe",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Auditory Processing, Memory & Meaning",
+    "headerText": "Temporal Lobe",
+    "detailsText": "<p>The temporal lobe houses memories, emotions, and language comprehension. It contains the hippocampus, primary auditory cortex, and Wernicke’s area. It also is key for the recognition of objects, places, and people. Information from throughout the brain is funneled through the entorhinal cortex of the temporal lobe and into the hippocampus to create memories. The temporal lobe links words, written or spoken, to their semantic meanings. It is also a “hotspot” for epilepsy.</p>",
+    "functions": [
+      "Auditory signal decoding",
+      "High-level visual object recognition",
+      "Episodic memory consolidation",
+      "Semantic knowledge representation"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Primary Auditory Cortex",
+    "label": "Brain-primary_auditory_cortex",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Tonotopic Sound Mapping & Frequency Decoding",
+    "headerText": "Primary Auditory Cortex",
+    "detailsText": "<p style=\"font-size:0.95em\">The primary auditory cortex interprets sounds. Neurons on one side of the primary auditory cortex detect high-frequency sounds while neurons on the other side detect low-frequency sounds.  The primary auditory cortex enables the identification of unique sounds, and it also helps us quickly identify where sounds are coming from by comparing the timing of sounds in the left and right ears. Damage to the primary auditory cortex leads to the loss of conscious awareness of sound, but leaves reflexive hearing intact, because the brainstem is responsible for our subconscious auditory reflexes.</p>",
+    "functions": [
+      "Tonotopic pitch discrimination",
+      "Binaural sound localization",
+      "Harmonic sound structure parsing",
+      "Speech timbre identification"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Wernicke's Area",
+    "label": "Brain-cerebral_hemisphere-temporal_lobe-wernikes_area",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Semantic Comprehension & Receptive Language",
+    "headerText": "Wernicke's Area",
+    "detailsText": "<p style=\"font-size:0.9em;width:110%;margin-left:-5%\">Wernicke’s area is the counterpart to Broca’s area: it allows us to comprehend language, both written and spoken (Broca’s area permits language production). Wernicke’s area was characterized by Carl Wernicke, a 19th-century European physician, characterized this brain region. He observed patients who suffered from speech problems that robbed their speech of its meaning, but left its production fluent (dubbed Wernicke’s aphasia). He discovered damage at the border of the temporal and parietal lobes, a region that includes primary auditory cortex, caused Wernicke’s aphasia. Over time, it has become clear that Wernicke’s aphasia can result from a wide variety of damage to the cerebral cortex beyond Wernicke’s area itself.</p>",
+    "functions": [
+      "Speech comprehension",
+      "Semantic decoding",
+      "Phonological lexical retrieval",
+      "Cross-modal linguistic association"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Cingulate Cortex",
+    "label": "Brain-cerebral_hemisphere-temporal_lobe-cingulate_cortex",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Pain Affect, Error Detection & Conflict Monitoring",
+    "headerText": "Cingulate Cortex",
+    "detailsText": "<p>The cingulate cortex is an important part of the limbic system, a group of interconnected brain structures involved in emotions. The anterior portion of the cingulate cortex is also involved in processing the emotional distress of pain.</p>\n<p><a href=\"~/link.aspx?_id=E0C0251E78034EDFB0D5EA2A0DD428CA&amp;_z=z\" target=\"_blank\">Learn more</a> about the cingulate cortex.</p>",
+    "functions": [
+      "Error-related negativity (ERN)",
+      "Affective dimension of physical pain",
+      "Decision conflict detection",
+      "Autonomous autonomic adjustments"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Meningeal Layers",
+    "label": "Brain-meninges",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "CEREBRUM · Anatomical Region",
+    "headerText": "Meningeal Layers",
+    "detailsText": "<img alt=\"\" src=\"images/textures/meninges_inset_image.jpg\" />\n<p>The meningeal layers are three membranes lying underneath the skull that envelop and protect the brain. The outermost membrane, the dura mater (Latin for tough mother), is leathery and thick and provides the strongest protection for the brain underneath the skull. The arachnoid mater, named for its spider web-like appearance, cushions the brain. The arachnoid mater is attached to the dura mater with a layer of cerebrospinal fluid filling the &ldquo;subarachnoid&rdquo; space under the arachnoid mater. Below the subarachnoid space, the thin pia mater (&ldquo;tender mother&rdquo;) wraps tightly around the brain and keeps cerebrospinal fluid from leaking out. Arteries and veins in the dura mater and subarachnoid space bring blood to and from the brain and heart, and that blood is distributed by capillaries in the pia mater.</p>\n<p><a href=\"~/link.aspx?_id=5863EB8F86A045F6892137C702958ED6&amp;_z=z\" target=\"_blank\">Learn more</a> about memingeal layers. </p>",
+    "functions": [
+      "Neural information processing & relay",
+      "Circuit-level synaptic integration",
+      "Biological homeostasis maintenance",
+      "Functional brain network connectivity"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Brain Stem",
+    "label": "Brain-brain_stem",
+    "className": "brain-group-parent",
+    "category": "brainstem",
+    "level": 0,
+    "subtitle": "Autonomic Conduit & Life Support Infrastructure",
+    "headerText": "Brain Stem",
+    "detailsText": "<p style=\"font-size: 0.9em;\">All of the nerve fibers connecting the forebrain, cerebellum, and spinal cord pass through the brainstem. The brainstem directs essential activities like heart rate and breathing. It is also involved in the sleep-wake cycle, attention, temperature regulation, vision, hearing, and motor control of muscles in the face and neck.</p>\n\t\t\t\t\t<p style=\"font-size: 0.9em;\">The brainstem is divided into three structures stacked one on top of the other: the midbrain (or mesencephalon), pons, and medulla oblongata. Each of these structures contains clusters of neurons governing specific core functions for body and life maintenance.</p>",
+    "functions": [
+      "Cardiovascular & respiratory rhythm",
+      "Sleep-wake cycle regulation",
+      "Ascending reticular activation",
+      "Cranial nerve nuclei housing"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Midbrain",
+    "label": "Brain-brain_stem-midbrain",
+    "className": "brain-group-section",
+    "category": "brainstem",
+    "level": 1,
+    "subtitle": "Substantia Nigra, Dopamine Origin & Tectal Reflexes",
+    "headerText": "Midbrain",
+    "detailsText": "<p>In the midbrain (or mesencephalon), a cluster of dopamine-producing cells called the substantia nigra helps regulate movement. These cells die in patients with Parkinson&rsquo;s disease reducing the amount of dopamine in the movement circuits of the basal ganglia and causing motor disturbances.</p>",
+    "functions": [
+      "Dopaminergic motor modulation",
+      "Visual tracking (superior colliculus)",
+      "Auditory startle reflexes",
+      "Pain modulation (PAG)"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Pons",
+    "label": "Brain-brain_stem-pons",
+    "className": "brain-group-section",
+    "category": "brainstem",
+    "level": 1,
+    "subtitle": "Pontine Nuclei & Sleep-Wake Rhythm Engine",
+    "headerText": "Pons",
+    "detailsText": "<p>The pons contains the locus ceruleus, an area important for attention.</p>",
+    "functions": [
+      "Cerebellar relay fibers",
+      "Noradrenergic arousal control",
+      "REM sleep generation",
+      "Facial sensation and mastication"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Medulla Oblongata",
+    "label": "Brain-brain_stem-medulla_oblongata",
+    "className": "brain-group-section",
+    "category": "brainstem",
+    "level": 1,
+    "subtitle": "Autonomic Life-Sustaining Autoregulation",
+    "headerText": "Medulla Oblongata",
+    "detailsText": "<p>The medulla oblongata houses breathing control centers, including an area called the Pre-Bötzinger complex, which generates breathing rhythm.</p>",
+    "functions": [
+      "Involuntary respiratory pacemaker",
+      "Vasomotor blood pressure regulation",
+      "Cardiac deceleration reflexes",
+      "Swallowing & vomiting reflexes"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Limbic System",
+    "label": "Brain-limbic_system",
+    "className": "brain-group-parent",
+    "category": "brainstem",
+    "level": 0,
+    "subtitle": "Emotional Valence, Memory & Motivational Drive",
+    "headerText": "Limbic System",
+    "detailsText": "<p>The limbic system is a large group of brain structures responsible for motivation, emotion, learning, and memory. Structures in the limbic system include the olfactory bulb (smell), hippocampus (memory), amygdala (fear and reward), hypothalamus (hormones and sleep), basal ganglia (motivation and voluntary motion), and cingulate gyrus (gateway to the limbic system from the cerebral cortex).</p>",
+    "functions": [
+      "Emotional memory tagging",
+      "Instinctive survival behavior",
+      "Episodic memory formation",
+      "Endocrine & autonomic homeostasis"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Entorhinal Cortex",
+    "label": "Brain-limbic_system-entorhinal_cortex",
+    "className": "brain-group-section",
+    "category": "cortex",
+    "level": 1,
+    "subtitle": "Grid Cell Navigation & Cortical Highway",
+    "headerText": "Entorhinal Cortex",
+    "detailsText": "<p>The entorhinal cortex bridges the cerebral cortex with the hippocampus funneling different types of sensations, like hearing and sight, into the hippocampus for consolidation into a memory. The entorhinal cortex also contains networks of &ldquo;grid cells,&rdquo; which are neurons that help us relate our location in space to the external environment.</p>\n<p>Learn more about the <a href=\"~/link.aspx?_id=82961430E9424743B0BC47693E2D7A1D&amp;_z=z\" target=\"_blank\">entorhinal cortex</a>.&nbsp;</p>",
+    "functions": [
+      "Hexagonal grid cell space navigation",
+      "Sensory funnel to hippocampus",
+      "Temporal memory order encoding",
+      "Early Alzheimer vulnerability zone"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Amygdala",
+    "label": "Brain-limbic_system-amygdala",
+    "className": "brain-group-section",
+    "category": "limbic",
+    "level": 1,
+    "subtitle": "Emotional Valence, Threat & Social Conditioning",
+    "headerText": "Amygdala",
+    "detailsText": "<p style=\"font-size: 0.9em;\">The amygdala is a small, almond-shaped part of the brain that works with your hippocampus to create long-term memories of specific, and often emotional, events (this is called episodic memory). It is particularly known for linking fear, aggression, and anxiety to knowledge of people or places; damage to the amygdala reduces aggression, but also makes it difficult for people to avoid painful or threatening situations. The amygdala creates these associations by changing the strength of connections between neurons, a process known as long-term potentiation. By hardwiring memories of emotional events, the amygdala ensures threats can be recognized and avoided in the future.</p>\n<p style=\"font-size: 0.9em;\"><a href=\"~/link.aspx?_id=AC6E6440F9E6456FBD01687A5BF34DA8&amp;_z=z\" target=\"_blank\">Learn more</a> about the amygdala.&nbsp;</p>",
+    "functions": [
+      "Threat detection & fear conditioning",
+      "Emotional memory consolidation",
+      "Fight-or-flight autonomic trigger",
+      "Social facial expression analysis"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Hippocampus",
+    "label": "Brain-limbic_system-hippocampus-hippocampus",
+    "className": "brain-group-section",
+    "category": "limbic",
+    "level": 1,
+    "subtitle": "Episodic Consolidation & Cognitive Spatial Mapping",
+    "headerText": "Hippocampus",
+    "detailsText": "<p>The hippocampus (Greek for seahorse) is responsible for long-term memory (your wedding day).&nbsp;Part of the limbic system, it communicates with the rest of the brain via the entorhinal cortex. The hippocampus produces new neurons even in adults, while the rest of the brain stops growing early in childhood. As newborn neurons mature in the hippocampus, they link up with neurons throughout the brain to form associations between different aspects of a memory. These memories are refined via changes to the strength of connections between neurons (long-term potentiation), similar to what occurs in the amygdala. The hippocampus also creates mental maps of places, which make it easy to navigate in a complex environment; this is known as spatial memory.</p>\n<p><a href=\"~/link.aspx?_id=A4738FFD47264C2992EF01CEC77020E4&amp;_z=z\" target=\"_blank\">Learn more</a> about the hippocampus</p>",
+    "functions": [
+      "Short-to-long term memory transfer",
+      "Place cell spatial cognitive mapping",
+      "Adult neurogenesis (dentate gyrus)",
+      "Contextual memory indexing"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Subiculum",
+    "label": "Brain-limbic_system-hippocampus-subiculum",
+    "className": "brain-group-subsection",
+    "category": "limbic",
+    "level": 2,
+    "subtitle": "Primary Hippocampal Output Hub",
+    "headerText": "Subiculum",
+    "detailsText": " <p>The subiculum conveys information about memories and places from the hippocampus out through the entorhinal cortex to the rest of the cerebral cortex.</p>",
+    "functions": [
+      "Major hippocampal efferent relay",
+      "Boundary vector cell computation",
+      "Spatial memory distribution",
+      "Stress response gating"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Dentate Gyrus",
+    "label": "Brain-limbic_system-hippocampus-dentate_gyrus",
+    "className": "brain-group-subsection",
+    "category": "cortex",
+    "level": 2,
+    "subtitle": "Neurogenic Pattern Separation Gateway",
+    "headerText": "Dentate Gyrus",
+    "detailsText": "<p>The dentate gyrus produces new neurons and oversees the formation of new memories. Neurons in the dentate gyrus receive signals from the entorhinal cortex, and then make appropriate connections to neurons throughout the cerebral cortex that, together, constitute memories. The dentate gyrus enables spatial memory using long-term potentiation to update mental maps of the environment.</p>",
+    "functions": [
+      "Adult hippocampal neurogenesis",
+      "Pattern separation of similar inputs",
+      "Memory gatekeeper for CA3",
+      "Spatial context updating"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Hypothalamus",
+    "label": "Brain-limbic_system-hypothalamus",
+    "className": "brain-group-parent",
+    "category": "limbic",
+    "level": 0,
+    "subtitle": "Neuroendocrine Master & Circadian Rhythm Clock",
+    "headerText": "Hypothalamus",
+    "detailsText": "<p style=\"font-size: 0.9em;\">The hypothalamus provides a link between the central nervous system (the brain and the spinal cord) and the endocrine system (glands that release hormones). The hypothalamus controls the pituitary gland, which releases hormones that regulate various bodily functions. Signals from the hypothalamus keep body temperature in check, regulate thirst and hunger, oversee the tick-tocking of our circadian rhythms, and promote bonding between family members, particularly mothers and their children. The hypothalamus also helps to bridge subconscious signals from the brainstem with signals from the cerebral cortex.</p>\n<p style=\"font-size: 0.9em;\"><a href=\"~/link.aspx?_id=BE928DC4280648B3BDA93AD52C61C095&amp;_z=z\" target=\"_blank\">Learn more</a> about the hypothalamus.</p>",
+    "functions": [
+      "Thermoregulation & metabolic rate",
+      "Circadian SCN clock regulation",
+      "Thirst, hunger & satiety drive",
+      "Stress hormone cascade (HPA axis)"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Thalamus",
+    "label": "Brain-thalamus",
+    "className": "brain-group-parent",
+    "category": "subcortical",
+    "level": 0,
+    "subtitle": "Sensory Relay & Cortical Gating Engine",
+    "headerText": "Thalamus",
+    "detailsText": "<p style=\"font-size:0.85em;width:110%;margin-left:-5%\">The thalamus, located in the middle of the brain, relays information about most of our senses out to the rest of the brain, and is generally considered “grand central station” for the sorting of sensory information before it connects on to the cortex. Vision, hearing, touch, proprioception, and taste signals are all routed through the thalamus before being sent to their respective processing centers in the cerebral cortex. However, the thalamus is not just a messenger for our eyes and ears: it also receives feedback input from the cerebral cortex, which helps it filter sensory information in “real time” before forwarding it along. The thalamus is further connected to other brain regions—like the hippocampus and the brainstem—and may also be important for coordinating signals between various lobes of the cerebral cortex that control attention.</p>",
+    "functions": [
+      "Sensory information gating & relay",
+      "Sleep spindle generation",
+      "Cortico-thalamic feedback loops",
+      "Conscious arousal regulation"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Ventricles",
+    "label": "Brain-ventricles",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Cerebrospinal Fluid (CSF) Production & Buoyancy",
+    "headerText": "Ventricles",
+    "detailsText": "<p>The ventricles are four cavities inside the brain that house and produce cerebrospinal fluid (CSF), which protects, nourishes, and cleans up after the brain. The ventricles are responsible for keeping the CSF flowing and fresh. In fact, the brain floats in this CSF&mdash;and if it didn&rsquo;t, it would collapse under its own weight. There are two major ventricles, the lateral ventricles, one for each of the lateral hemispheres of the cerebral cortex, and two smaller ventricles, the third ventricle (which lies in between the two lobes of the thalamus) and the fourth ventricle (which lies between the brainstem and cerebellum). Notably, the lateral ventricles house an area called the subventricular zone, which is one of the most prolific areas in the brain&mdash;along with the hippocampus&mdash;capable of producing new neurons during adulthood.</p>\n<p><a href=\"~/link.aspx?_id=0BCF5203151E49A9A5024555DC784A5A&amp;_z=z\" target=\"_blank\">Learn more</a> about ventricles.</p>",
+    "functions": [
+      "CSF production via choroid plexus",
+      "Physical brain buoyancy cushioning",
+      "Metabolic waste clearance (glymphatic)",
+      "Subventricular zone neurogenesis"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Pituitary Gland",
+    "label": "Brain-pituitary_gland",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Master Endocrine Hormone Transducer",
+    "headerText": "Pituitary Gland",
+    "detailsText": "<p style=\"font-size: 0.88em\">The pituitary gland produces and releases hormones controlling various bodily functions and behaviors. It is a key component of the endocrine system and helps relay signals from the hypothalamus to glands throughout the body. For example, the hypothalamus sends signals to the pituitary gland; the pituitary gland then releases hormones into the bloodstream; these hormones reach additional glands in the body, spurring the release of other hormones; and those final hormones circulate back up to the hypothalamus, which interprets the meaning of those hormones for the brain in order to regulate behavior. The regulation of stress, growth, and reproduction are three of the various responsibilities of the pituitary gland.</p>",
+    "functions": [
+      "Growth hormone secretion",
+      "Adrenocorticotropic hormone (ACTH)",
+      "Thyroid-stimulating hormone (TSH)",
+      "Reproductive cycle hormones"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Basal Ganglia",
+    "label": "Brain-basal_ganglia",
+    "className": "brain-group-parent",
+    "category": "subcortical",
+    "level": 0,
+    "subtitle": "Action Selection, Habit Learning & Motor Gating",
+    "headerText": "Basal Ganglia",
+    "detailsText": "<p style=\"font-size: 0.9em;\">The basal ganglia are a group of brain structures that control voluntary movements, habitual behaviors, and emotions. The basal ganglia are comprised of six structures: caudate nucleus, globus pallidus, nucleus accumbens, putamen, substantia nigra, and subthalamic nucleus. The location of the basal ganglia&mdash;underneath the cerebral cortex but on top of the brainstem&mdash;reflects its role as an intermediary between our higher thoughts, our sensations, and our reflexes. Parkinson&rsquo;s disease, Tourette&rsquo;s syndrome, Huntington&rsquo;s disease and addiction can all be traced back to problems with the basal ganglia.</p>\n<p style=\"font-size: 0.9em;\"><a href=\"~/link.aspx?_id=79E31568DD3F41B897B94EB8FDD8D9F1&amp;_z=z\" target=\"_blank\">Learn more</a> about the basal ganglia.</p>",
+    "functions": [
+      "Motor movement initiation & gating",
+      "Procedural habit learning",
+      "Dopamine-driven reward reinforcement",
+      "Unwanted movement suppression"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Caudate Nucleus",
+    "label": "Brain-basal_ganglia-caudate_nucleus",
+    "className": "brain-group-section",
+    "category": "subcortical",
+    "level": 1,
+    "subtitle": "Goal-Directed Planning & Reward Feedback",
+    "headerText": "Caudate Nucleus (Dorsal Striatum)",
+    "detailsText": "<p>The caudate nucleus, along with the putamen, is a conduit for information from the cerebral cortex into the basal ganglia. It receives signals relating to decision-making, motivation, and motor control. It also promotes behaviors that will result in rewards as opposed to punishments. The caudate nucleus helps the brain select and refine movements for a given task, while preventing unnecessary movement.</p>",
+    "functions": [
+      "Goal-directed action selection",
+      "Feedback sensitivity processing",
+      "Associative habit formation",
+      "Reward prediction feedback"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Globus Pallidus",
+    "label": "Brain-basal_ganglia-globus_pallidus",
+    "className": "brain-group-section",
+    "category": "subcortical",
+    "level": 1,
+    "subtitle": "Thalamic Brake & Motor Inhibition",
+    "headerText": "Globus Pallidus",
+    "detailsText": "<p>The globus pallidus receives signals from the caudate nucleus and the putamen, and it sends information about motor control back to the cerebral cortex, via the thalamus. Signals from the globus pallidus put a direct brake on unnecessary muscle contractions, keeping movement intentional and smooth.</p>",
+    "functions": [
+      "GABAergic thalamic inhibition",
+      "Muscle tone stabilization",
+      "Postural stability control",
+      "Hyperkinetic movement suppression"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Nucleus Accumbens",
+    "label": "Brain-basal_ganglia-nucleus_accumbens",
+    "className": "brain-group-section",
+    "category": "subcortical",
+    "level": 1,
+    "subtitle": "Ventral Striatum & Reward/Motivation Engine",
+    "headerText": "Nucleus Accumbens (Ventral Striatum)",
+    "detailsText": "<p>The nucleus accumbens controls reward, motivation, and addiction. Dopamine (a chemical signal) is released onto neurons in the nucleus accumbens upon completion of a satisfying or rewarding behavior, which helps train the brain to engage in more of this behavior.</p>\n<p><a href=\"~/link.aspx?_id=029407C12A8F4E90A24752E2B65B09A8&amp;_z=z\" target=\"_blank\">Learn more</a> about the nucelus accumbens.</p>",
+    "functions": [
+      "Mesolimbic reward processing",
+      "Anticipatory motivation & wanting",
+      "Reinforcement learning signaling",
+      "Positive affective response"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Putamen",
+    "label": "Brain-basal_ganglia-putamen",
+    "className": "brain-group-section",
+    "category": "subcortical",
+    "level": 1,
+    "subtitle": "Automated Motor Skill Execution",
+    "headerText": "Putamen (Dorsal Striatum)",
+    "detailsText": "<p>The putamen works with the caudate nucleus to transfer information from the frontal cortex to the globus pallidus, and is involved in the initiation and learning of motor movements.</p>",
+    "functions": [
+      "Learned motor sequence storage",
+      "Stereotyped movement execution",
+      "Speech motor rhythm stability",
+      "Subconscious motor pacing"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Substantia Nigra",
+    "label": "Brain-basal_ganglia-substantia_nigra",
+    "className": "brain-group-section",
+    "category": "subcortical",
+    "level": 1,
+    "subtitle": "Nigrostriatal Dopamine Production",
+    "headerText": "Substantia Nigra",
+    "detailsText": "<p>The substantia nigra initiates movements by sending signals to the dorsal striatum. In Parkinson’s disease, neurons in the substantia nigra are lost—leading to problems with initiating and maintaining intentional movement.</p>",
+    "functions": [
+      "Nigrostriatal dopamine synthesis",
+      "Basal ganglia motor circuit priming",
+      "Reward prediction error tracking",
+      "Saccadic eye movement control"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Subthalamic Nucleus",
+    "label": "Brain-basal_ganglia-subthalamic_nucleus",
+    "className": "brain-group-section",
+    "category": "cerebrum",
+    "level": 1,
+    "subtitle": "Emergency \"Hyper-Direct\" Motor Brake",
+    "headerText": "Subthalamic Nucleus",
+    "detailsText": "<p>The subthalamic nucleus dampens signals from the basal ganglia that normally initiate movement. It also slows down decision-making to ensure that enough time is taken to make a correct choice.</p>",
+    "functions": [
+      "Global motor inhibition",
+      "Decisional threshold elevation",
+      "Impulsive action prevention",
+      "Target for Deep Brain Stimulation (DBS)"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Cerebellum",
+    "label": "Brain-cerebellum",
+    "className": "brain-group-parent",
+    "category": "cerebellum",
+    "level": 0,
+    "subtitle": "Motor Precision, Coordination & Procedural Learning",
+    "headerText": "Cerebellum",
+    "detailsText": "<p style=\"font-size: 0.9em; width: 110%;\">The cerebellum (Latin for &ldquo;little brain&rdquo;) may be small, but it contains about 70 billion neurons (five times as many neurons as the physically larger cerebral cortex). Highly convoluted (resembling a cauliflower), the cerebellum has recently taken center stage in its importance for honing our most practiced talents, from playing the piano to hitting a home run. The cerebellum helps improve motor skills by detecting errors in movements and making minute adjustments to the next movement. These adjustments strengthen the connections within neural circuits encoding complex movement. These &ldquo;procedural&rdquo; memories of learned motor skills can persist even when memories of events are disrupted by damage to the hippocampus.</p>\n<p style=\"font-size: 0.9em; width: 110%;\"><a href=\"~/link.aspx?_id=4ED0C6269FF745E1897E2A758292658D&amp;_z=z\" target=\"_blank\">Learn more</a> about the cerebellum.</p>",
+    "functions": [
+      "Motor error correction & calibration",
+      "Vestibulomotor balance & equilibrium",
+      "Procedural motor memory",
+      "Cognitive timing and rhythm"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Corpus Callosum",
+    "label": "Brain-corpus_callosum",
+    "className": "brain-group-parent",
+    "category": "cerebrum",
+    "level": 0,
+    "subtitle": "Interhemispheric Myelinated White Matter Bridge",
+    "headerText": "Corpus Callosum",
+    "detailsText": "<p style=\"font-size: 0.83em;\">The corpus callosum is a thick, wide bundle of neural connections linking the left and right hemispheres of the cerebral cortex. Neurons in either hemisphere stretch their axons (neural wires) through the corpus callosum to communicate with neurons in the opposite hemisphere. Specialized cells called glia wrap fatty deposits, known as myelin, around these axons to provide insulation for electrical signals, akin to the rubber insulation found on electrical wires. The corpus callosum contains so much fatty myelin that it is white in appearance&mdash;making it known as white matter. Grey matter, which contains the cell bodies of neurons, is where computations are made in the brain, while white matter is the superhighway for all that information&mdash;and the corpus callosum is the biggest superhighway in the brain.</p>\n<p style=\"font-size: 0.83em;\"><a href=\"~/link.aspx?_id=BE4203303E914FC7BEEA4613AF23F207&amp;_z=z\" target=\"_blank\">Learn more</a> about the corpus callosum.&nbsp;</p>",
+    "functions": [
+      "Interhemispheric communication",
+      "Bilateral sensorimotor transfer",
+      "Hemispheric specialization sharing",
+      "Cognitive coordination"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Olfactory Bulb",
+    "label": "Brain-olfactory_bulb",
+    "className": "brain-group-parent",
+    "category": "nerves",
+    "level": 0,
+    "subtitle": "Glomerular Odor Decoding & Chemosensation",
+    "headerText": "Olfactory Bulb",
+    "detailsText": "<p style=\"font-size: 0.85em;\">The olfactory bulb is a specialized area of the cortex that processes our sense of smell. Sensory neurons in the nose detect odors and send signals via the olfactory nerve through the skull to the olfactory bulb. Once there, these signals are sorted by clustered circuits called glomeruli. A series of neural circuits then relays signals back into the brain to identify smells or recognize particular smells according to memories of past smells. In rodents and &ldquo;lower organisms,&rdquo; the olfactory bulb is the major brain region besides the hippocampus that incorporates newborn neurons into its circuits. In humans (who are less dependent on adapting their sense of smell for survival), this process of neurogenesis is significantly reduced.</p>\n<p style=\"font-size: 0.85em;\"><a href=\"~/link.aspx?_id=0DD9FEA4A9D74F5D8763F13E83857132&amp;_z=z\" target=\"_blank\">Learn more</a> about the olfactory bulb.</p>",
+    "functions": [
+      "Direct sensory projection (no thalamus)",
+      "Odorant receptor signal sorting",
+      "Pheromone & threat scent detection",
+      "Direct limbic memory triggering"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Cranial Nerves",
+    "label": "Brain-cranial_nerves",
+    "className": "brain-group-parent",
+    "category": "nerves",
+    "level": 0,
+    "subtitle": "Twelve Paired Peripheral Neural Conduits",
+    "headerText": "Cranial Nerves",
+    "detailsText": "<p>The cranial nerves are a group of twelve nerves (bundles of axons) controlling muscles in the neck and head. Ten of the twelve cranial nerves originate in the brainstem, while the remaining two originate in the cerebral cortex (the olfactory and optic nerves, I and II, respectively).</p>",
+    "functions": [
+      "Special sensation (smell, vision, taste, hearing)",
+      "Somatic head and neck motor control",
+      "Parasympathetic visceral regulation (Vagus)",
+      "Cardiovascular baroreceptor feedback"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Cranial Nerve I Olfactory",
+    "label": "Brain-cranial_nerves-cranial_nerve_I_olfactory",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve I Olfactory",
+    "detailsText": "<p>The olfactory nerve relays signals relating to smell from sensory neurons in the nose to the olfactory bulb.</p>\n<p><a href=\"~/link.aspx?_id=86A893140D1A457DAE465812051CED10&amp;_z=z\" target=\"_blank\">Learn more</a> about the olfactory nerve.&nbsp;</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Cranial Nerve II Optic",
+    "label": "Brain-cranial_nerves-cranial_nerve_II_optic",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "Retinal Ganglion Axonal Visual Highway",
+    "headerText": "Cranial Nerve II Optic",
+    "detailsText": "<p>The optic nerve carries visual signals from the retina to the thalamus (for our conscious perception of vision) and to the brainstem (for vision related to our reflexes). </p>",
+    "functions": [
+      "Retinal signal transmission to LGN",
+      "Pupillary light reflex afferent",
+      "Circadian photic input to SCN",
+      "Visual field mapping"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Cranial Nerve III Oculomotor",
+    "label": "Brain-cranial_nerves-cranial_nerve_III_oculomotor",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve III Oculomotor",
+    "detailsText": "<p>The oculomotor nerve helps control eye movement, as well as dilation of the pupils.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Cranial Nerve IV Trochlear",
+    "label": "Brain-cranial_nerves-cranial_nerve_IV_trochlear",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve IV Trochlear",
+    "detailsText": "<p>The trochlear nerve regulates eye movement by controlling one of the six eye muscles.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Cranial Nerve V Trigeminal",
+    "label": "Brain-cranial_nerves-cranial_nerve_V_trigeminal",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "Facial Sensation & Mastication Motor Control",
+    "headerText": "Cranial Nerve V Trigeminal",
+    "detailsText": "<p>The trigeminal nerve is composed of three smaller nerves: the first relays sensations from the nose, eyes, and upper face, the second relays sensations from the middle of the face; and the third relays sensations from the mouth, and also controls the muscles needed for chewing.</p>",
+    "functions": [
+      "Ophthalmic, maxillary & mandibular sensory",
+      "Mastication muscle motor innervation",
+      "Corneal blink reflex afferent",
+      "Intracranial dural sensation"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Cranial Nerve VI Abducens",
+    "label": "Brain-cranial_nerves-cranial_nerve_VI_abducens",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve VI Abducens",
+    "detailsText": "<p>The abducens nerve controls eye movement.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Cranial Nerve VII Facial",
+    "label": "Brain-cranial_nerves-cranial_nerve_VII_facial",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "Facial Expression & Anterior Tongue Taste",
+    "headerText": "Cranial Nerve VII Facial",
+    "detailsText": "<p>The facial nerve controls the muscles needed for facial expressions, and relays signals relating to taste from the tongue and mouth.</p>",
+    "functions": [
+      "Mimetic facial expression muscles",
+      "Anterior 2/3 tongue taste sensation",
+      "Lacrimal and salivary gland secretion",
+      "Stapedius auditory dampening"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Cranial Nerve VIII Vestibulocochlear",
+    "label": "Brain-cranial_nerves-cranial_nerve_VIII_vestibulocochlear",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve VIII Vestibulocochlear",
+    "detailsText": "<p>The vestibulocochlear nerve relays signals relating to hearing and balance.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Cranial Nerve IX Glossopharyngeal",
+    "label": "Brain-cranial_nerves-cranial_nerve_IX_glossopharyngeal",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve IX Glossopharyngeal",
+    "detailsText": "<p>The glossopharyngeal nerve relays signals relating to touch and taste in the mouth, and controls muscles that oversee swallowing.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Cranial Nerve X Vagus",
+    "label": "Brain-cranial_nerves-cranial_nerve_X_vagus",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "Parasympathetic Wandering Nerve & Gut-Brain Axis",
+    "headerText": "Cranial Nerve X Vagus",
+    "detailsText": "<p>The vagus nerve relays sensory signals from the throat, and controls muscles involved in speaking, swallowing, and vomiting.</p>",
+    "functions": [
+      "Parasympathetic heart rate deceleration",
+      "Gastrointestinal motility & digestion",
+      "Laryngeal speech vocal cord control",
+      "Visceral gut-brain sensory signaling"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Cranial Nerve XI Accessory",
+    "label": "Brain-cranial_nerves-cranial_nerve_XI_accessory",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve XI Accessory",
+    "detailsText": "<p>The accessory nerve controls shoulder and neck muscles.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Cranial Nerve XII Hypoglossal",
+    "label": "Brain-cranial_nerves-cranial_nerve_XII_hypoglossal",
+    "className": "brain-group-section",
+    "category": "nerves",
+    "level": 1,
+    "subtitle": "NERVES · Anatomical Region",
+    "headerText": "Cranial Nerve XII Hypoglossal",
+    "detailsText": "<p>The hypoglossal nerve controls muscles in the tongue.</p>",
+    "functions": [
+      "Cranial sensory transduction to brainstem",
+      "Head, neck & facial motor innervation",
+      "Parasympathetic autonomic innervation",
+      "Special senses (vision, olfaction, hearing, taste)"
+    ]
+  }
+]

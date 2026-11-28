@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrainFacts 3D Brain Specimen</title>
+    <link rel="stylesheet" href="/css/jquery.mobile-1.4.5.min.css" />
+    <link rel="stylesheet" href="/css/brainfacts2/3DBrain/3DBrain.css" class="bapp-style" />
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+        .master-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        #bapp-main-container {
+            width: 100%;
+            height: 100%;
+        }
+        .b-app canvas {
+            margin-top: 0 !important;
+        }
+        /* Hide legacy 2017 header, footer, search input, and intro popups for clean Porsche UI embedding */
+        .ui-header, .ui-footer,
+        #search-select-container,
+        .search-container,
+        #isolate-slider-1,
+        .iso-slider-container,
+        label[for="isolate-slider-1"],
+        input#isolate-slider-1,
+        .ui-field-contain,
+        .ui-slider,
+        #intro-panel,
+        #intro-dummy,
+        .ui-intro,
+        #leaderDetails,
+        #leaderHeader {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="master-container">
+        <div id="bapp-main-container" class="b-app"></div>
+    </div>
+
+    <!-- Core Libs -->
+    <script src="/scripts/brainfacts2/3DBrain/libs/jquery-1.12.4.js"></script>
+    <script src="/scripts/brainfacts2/3DBrain/libs/jquery-ui.min.js"></script>
+    <script>
+        $(document).on("mobileinit", function () {
+            $.mobile.autoInitializePage = false;
+            $.mobile.ajaxEnabled = false;
+            $.mobile.linkBindingEnabled = false;
+            $.mobile.hashListeningEnabled = false;
+            $.mobile.pushStateEnabled = false;
+        });
+    </script>
+    <script src="/scripts/brainfacts2/3DBrain/libs/jquery.mobile-1.4.5.min.js"></script>
+    <script src="/scripts/brainfacts2/3DBrain/libs/chosen.jquery.js"></script>
+    <script src="/scripts/brainfacts2/3DBrain/libs/ua-parser.js"></script>
+
+    <!-- BrainFacts App Loader and Init -->
+    <script src="/scripts/brainfacts2/3DBrain/components/bapp-loader.js"></script>
+    <script src="/scripts/brainfacts2/3DBrain/components/3dBrain.js"></script>
+
+    <!-- Communication Bridge with Parent React App -->
+    <script>
+        function getNav() {
+            try {
+                var controller = window.Bapp && window.Bapp.Controller;
+                var instance = controller && controller.instances && controller.instances['bapp-main-container'];
+                return instance ? instance.nav : null;
+            } catch(e) {
+                return null;
+            }
+        }
+
+        window.addEventListener('message', function(event) {
+            if (!event.data) return;
+            var data = event.data;
+            var nav = getNav();
+
+            if (data.type === 'SELECT_STRUCTURE' && data.structureId) {
+                location.hash = '#intro=false&focus=' + data.structureId + '&zoom=true';
+            } else if (data.type === 'RESET_VIEW') {
+                location.hash = '#intro=false&focus=Brain-cerebral_hemisphere-right&zoom=true';
+                if (nav) nav.triggerIsolate(0);
+            } else if (data.type === 'SET_HEMISPHERE') {
+                if (data.hemisphere === 'left') {
+                    location.hash = '#intro=false&focus=Brain-cerebral_hemisphere-left&zoom=true';
+                } else if (data.hemisphere === 'right') {
+                    location.hash = '#intro=false&focus=Brain-cerebral_hemisphere-right&zoom=true';
+                } else {
+                    location.hash = '#intro=false&focus=Brain-cerebral_hemisphere-right&zoom=true';
+                }
+            } else if (data.type === 'SET_PRESET' && nav) {
+                var presets = {
+                    'lateral': { azimuth: Math.PI * 0.5, altitude: 0 },
+                    'medial': { azimuth: -Math.PI * 0.5, altitude: 0 },
+                    'superior': { azimuth: 0, altitude: Math.PI * 0.42 },
+                    'inferior': { azimuth: 0, altitude: -Math.PI * 0.42 },
+                    'anterior': { azimuth: 0, altitude: 0 },
+                    'posterior': { azimuth: Math.PI, altitude: 0 },
+                    'default': { azimuth: 0.8, altitude: -Math.PI / 8 }
+                };
+                var target = presets[data.preset] || presets['default'];
+                nav.setCameraTween('azimuth', { y: target.azimuth }, 800);
+                nav.setCameraTween('altitude', { x: target.altitude }, 800);
+            } else if (data.type === 'SET_TRANSPARENCY' && nav) {
+                nav.triggerIsolate(data.transparency ? 0.75 : 0);
+            } else if (data.type === 'SET_AUTOROTATE' && nav) {
+                if (data.autoRotate) {
+                    nav.states.orbit.speed = 0.005;
+                    nav.states.orbit.active = true;
+                } else {
+                    nav.states.orbit.active = false;
+                }
+            }
+        });
+
+        // Notify parent application when structure is selected directly inside 3D canvas
+        window.addEventListener('hashchange', function() {
+            var match = location.hash.match(/focus=([^&]+)/);
+            if (match && window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'BRAIN_STRUCTURE_SELECTED',
+                    structureId: match[1]
+                }, '*');
+            }
+        });
+    </script>
+</body>
+</html>

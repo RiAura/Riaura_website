@@ -1,0 +1,40 @@
+attribute vec2 uv2;
+
+varying vec2 vUv;
+varying vec2 vUv2;
+varying vec3 vReflect;
+varying float vReflectionFactor;
+varying vec3 vViewPosition;
+//varying vec3 vPosition;
+varying vec3 vNormal;
+
+uniform float mFresnelBias;
+uniform float mFresnelScale;
+uniform float mFresnelPower;
+
+void main() {
+	vUv = uv;
+	vUv2 = uv2;
+
+	vec3 transformed = vec3( position );
+	vec3 objectNormal = vec3( normal );
+	vec3 transformedNormal = normalMatrix * objectNormal;
+	vec4 worldPosition = modelMatrix * vec4( transformed, 1.0 );
+
+	vNormal = normalize( transformedNormal );
+
+	vec4 mvPosition = modelViewMatrix * vec4( position.xyz, 1.0 );
+	vViewPosition = -mvPosition.xyz;
+
+	vec3 cameraToVertex = normalize( worldPosition.xyz - cameraPosition );
+	vec3 worldNormal = normalize( ( vec4( transformedNormal, 0.0 ) * viewMatrix ).xyz );
+//	vec3 vPosition = position.xyz;
+
+	vReflect = reflect( cameraToVertex, worldNormal );
+	vReflectionFactor = mFresnelBias + mFresnelScale * pow( 1.0 + dot( cameraToVertex, worldNormal ), mFresnelPower );
+
+
+
+	gl_Position = projectionMatrix * mvPosition;
+
+}
