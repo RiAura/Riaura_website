@@ -4,6 +4,7 @@ import details from '../../details.json';
 import { Action, Copy, Heading, Label, palette as c } from '../../ui';
 import { BrandMark } from '../../brand-mark';
 import { MyRiAura } from '../../my-riaura';
+import { contact } from '../../contact';
 
 const assessmentUrl = import.meta.env.VITE_ASSESSMENT_URL;
 const roles = ['Individual', 'Parent', 'School or institution', 'Organisation', 'Researcher or partner', 'Media'];
@@ -19,18 +20,17 @@ function ContactForm() {
   const [role, setRole] = useState(roles[0]);
   const [status, setStatus] = useState('');
 
-  async function openDraft() {
+  function openDraft() {
     if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email.trim()) || !form.message.trim()) {
       setStatus('Enter your name, a valid email address and a message.');
       return;
     }
-    const recipient = import.meta.env.VITE_CONTACT_EMAIL || 'hello@riaura.com';
     const message = [form.message.trim(), '', form.name.trim(), form.email.trim(), role, form.phone.trim()].filter((line, index) => line || index === 1).join('\n');
     try {
-      window.location.href = `mailto:${recipient}?subject=RiAura%20enquiry&body=${encodeURIComponent(message)}`;
-      setStatus('Review and send the draft in your email app.');
+      window.location.href = `mailto:${contact.email}?subject=RiAura%20enquiry&body=${encodeURIComponent(message)}`;
+      setStatus(`Send your draft to ${contact.email} from your email app.`);
     } catch {
-      setStatus(`Your email app could not open. You can write directly to ${recipient}.`);
+      setStatus(`Your email app could not open. You can write directly to ${contact.email}.`);
     }
   }
 
@@ -55,7 +55,7 @@ function ContactForm() {
       <Text style={[s.choiceText, role === item && s.chosenText]}>{item}</Text>
     </Pressable>)}</View>
     {renderField(fields[3])}
-    <Action label="Open email draft" onPress={() => { void openDraft(); }} />
+    <Action label="Open email draft" onPress={openDraft} />
     {!!status && <Text aria-live="polite" style={s.fieldLabel}>{status}</Text>}
   </View>;
 }
@@ -78,6 +78,10 @@ export default function Detail({ slug }: { slug: string }) {
         <Heading level={1} size={width >= 760 ? 68 : 43}>{title}</Heading>
         {slug === 'contact' && <>
           <Copy>Whether you are a parent, a school, an organisation or a researcher, we would like to hear from you.</Copy>
+          <View style={s.options}>
+            <Action label={contact.phoneLabel} href={contact.phoneHref} mode="plain" />
+            <Action label={contact.email} href={`mailto:${contact.email}`} mode="plain" />
+          </View>
           <ContactForm />
           <Copy>RiAura experiences support awareness and engagement. They are not a substitute for medical diagnosis, psychological evaluation or professional healthcare.</Copy>
         </>}
