@@ -10,6 +10,7 @@ import { Box as View, Button as Pressable, Text, useViewport, styles } from '../
 import { HeroFigure } from '../hero-figure';
 import { BrandMark } from '../brand-mark';
 import { BrainJourney } from '../brain-journey';
+import { contact } from '../contact';
 
 const nav = [['Ecosystem', 'ecosystem'], ...products.map(({ name }) => [name, 'products'] as const), ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
 type Section = 'top' | 'brainJourney' | 'neuro' | 'journey' | 'guide' | 'cta' | 'footer' | typeof nav[number][1];
@@ -251,6 +252,10 @@ export default function Landing() {
         <Copy>Beyond Awakening. Rejuvenating an aura around you.</Copy>
         <View style={s.navigation}>{navButtons}</View>
         <View style={s.actions}><Action label="FAQ" href="/detail/faq" mode="plain" /><Action label="Contact" href="/detail/contact" mode="plain" /><Action label="My RiAura" href="/detail/my-riaura" mode="plain" /></View>
+        <View style={s.actions}>
+          <Action label={contact.phoneLabel} href={contact.phoneHref} mode="plain" />
+          <Action label={contact.email} href={`mailto:${contact.email}`} mode="plain" />
+        </View>
         <Copy style={{ fontSize: 14 }}>RiAura supports awareness and engagement. It is not a medical diagnosis, psychological evaluation or professional healthcare service.</Copy>
       </View>,s.footer)}
   </main>;
