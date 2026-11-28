@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
   return { title, description };
 }
 
-const nav = [['Ecosystem', 'ecosystem'], ['Assessment', 'products'], ['Labs', 'products'], ['Lens', 'products'], ['Gym', 'products'], ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
+const nav = [['Ecosystem', 'ecosystem'], ['RiAura Assessment', 'products'], ['RiAura Labs', 'products'], ['RiAura View', 'products'], ['RiAura Gym', 'products'], ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
 type Section = 'top' | 'brainJourney' | 'neuro' | 'journey' | 'guide' | 'cta' | 'footer' | typeof nav[number][1];
 const sectionMotion:Partial<Record<Section,MotionVariant>>={
   ecosystem:'left',age:'scale',journey:'rise',learn:'settle',audiences:'right',events:'fade',about:'scale',guide:'rise',cta:'settle',footer:'fade',
@@ -177,7 +177,7 @@ export default function Landing() {
             <Text style={s.factCredit}>Built by the Aaruchudar team</Text>
           </MotionPanel>
           <View style={[s.heroTools,wide&&s.heroToolsDesktop]}>
-            <Pressable accessibilityRole="button" onPress={() => go('brainJourney')} style={s.motionToggle}>
+            <Pressable accessibilityRole="button" onPress={() => go('ecosystem')} style={s.motionToggle}>
               <Text style={s.motionText}>Scroll to explore ↓</Text>
             </Pressable>
             {!reducedMotion && <Pressable accessibilityRole="button" onPress={() => setPaused(!paused)} style={s.motionToggle}>
@@ -189,6 +189,11 @@ export default function Landing() {
           {['Built by the Aaruchudar team', 'Age-appropriate by design', 'Not a diagnostic tool', 'Science-informed'].map(item => <Text key={item} style={s.trustText}>{item}</Text>)}
         </View>
       </>)}
+
+      {band('ecosystem', <View style={[s.split, wide && s.row]}>
+        <View style={s.flex}><Label>The ecosystem</Label><Heading size={titleSize}>Human potential is not defined by one number.</Heading></View>
+        <Copy style={[s.flex, { fontSize: 18, lineHeight: 29 }]}>How you focus, remember, reason, decide and adapt is different from how anyone else does. RiAura brings assessment, brain engagement, wearable insight and physical-cognitive experiences into one connected journey, so understanding yourself becomes continuous.</Copy>
+      </View>, s.sage)}
 
       <View nativeID="brainJourney" onLayout={event => {
         const layout=event.nativeEvent.layout;
@@ -203,11 +208,6 @@ export default function Landing() {
       {Platform.OS!=='web'&&<View nativeID="products" onLayout={event=>{sections.current.products=event.nativeEvent.layout;}}>
         <ProductPathways motion={motion} selected={product} onSelect={setProduct} onBack={backFromProducts}/>
       </View>}
-
-      {band('ecosystem', <View style={[s.split, wide && s.row]}>
-        <View style={s.flex}><Label>The ecosystem</Label><Heading size={titleSize}>Human potential is not defined by one number.</Heading></View>
-        <Copy style={[s.flex, { fontSize: 18, lineHeight: 29 }]}>How you focus, remember, reason, decide and adapt is different from how anyone else does. RiAura brings assessment, brain engagement, wearable insight and physical-cognitive experiences into one connected journey, so understanding yourself becomes continuous.</Copy>
-      </View>, s.sage)}
 
       {band('age', <View style={s.stack}>
         <Label light>Explore by age</Label>
@@ -315,7 +315,7 @@ const s = StyleSheet.create({
   navText: { color: c.forest, fontSize: 13, fontWeight: '600' },
   menu: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: c.line },
   hero: { gap: 12, paddingTop: 30, paddingBottom: 22, overflow: 'hidden',position:'relative',backgroundColor:'#fbfaf7',borderRadius:22,paddingHorizontal:16 },
-  heroFrame:{...StyleSheet.absoluteFillObject,borderWidth:1,borderColor:'#d9dfd6',borderRadius:22},
+  heroFrame:{position:'absolute',top:0,left:0,right:0,bottom:0,borderWidth:1,borderColor:'#d9dfd6',borderRadius:22},
   heroDesktop: { minHeight: 675, paddingTop: 43, paddingHorizontal:30,justifyContent: 'flex-start' },
   heroTitleDesktop: { width: '100%',zIndex:1 },
   heroTitle: { fontFamily: sans, fontWeight: '300', letterSpacing: -3.4,textAlign:'center',color:'#172824' },

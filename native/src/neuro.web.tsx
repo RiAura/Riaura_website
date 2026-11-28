@@ -18,7 +18,9 @@ export function Neuroplasticity({ motion, visible }: { motion: boolean; visible:
   const canvas = useRef<HTMLCanvasElement>(null);
   const [stage, setStage] = useState(0);
   const [progress,setProgress]=useState(0);
+  const [interaction,setInteraction]=useState(0);
   const target=useRef(0);
+  const manual=useRef(0);
   const displayed=useRef(0);
   const [inView, setInView] = useState(false);
   const anchors = useRef<(HTMLDivElement | null)[]>([]);
@@ -30,8 +32,10 @@ export function Neuroplasticity({ motion, visible }: { motion: boolean; visible:
       const bounds = wrapper.current?.getBoundingClientRect();
       if (motion && innerHeight > 570 && bounds && bounds.top < innerHeight && bounds.bottom > 0) {
         const value=Math.max(0,Math.min(1,-bounds.top/Math.max(1,(bounds.height-innerHeight)*.92)));
-        target.current=value;setProgress(value);
+        target.current=Math.max(value,manual.current);setProgress(value);
         setStage(value<.33?0:value<.66?1:2);
+      } else if(bounds && (bounds.top>=innerHeight || bounds.bottom<=0)){
+        manual.current=0;
       }
     };
     document.addEventListener('scroll', update, true);
@@ -55,25 +59,28 @@ export function Neuroplasticity({ motion, visible }: { motion: boolean; visible:
       ctx.clearRect(0, 0, w, h);
       current+=(target.current-current)*(motion ? .035 : 1);
       displayed.current=current;
+      const energy=Math.min(1,Math.max(0,(current-.015)/.82));
+      el.parentElement?.style.setProperty('--neural-energy',energy.toFixed(3));
       const limit=Math.floor(edges.length*(.055+current*.945));
       const nodePosition=(point:typeof points[number])=>({x:point.x*w+Math.sin(time*.0004+point.phase)*3,y:point.y*h+Math.cos(time*.0004+point.phase)*3});
-      edges.slice(0,limit).forEach(({a,b,distance,order},i) => {
+      edges.forEach(({a,b,distance,order},i) => {
         const A=nodePosition(a), B=nodePosition(b);
-        const strength=.19+current*.54*(1-distance*3);
-        ctx.strokeStyle='rgba(227,184,117,'+strength+')';ctx.lineWidth=.6+current*1.9*(1-distance*3);
+        const active=i<limit?energy:0;
+        const strength=.045+active*.72*(1-distance*3);
+        ctx.strokeStyle='rgba(227,184,117,'+strength+')';ctx.lineWidth=.5+active*2.1*(1-distance*3);
         const cx=(A.x+B.x)/2+Math.sin(order*8)*20,cy=(A.y+B.y)/2+Math.cos(order*8)*20;
         ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.quadraticCurveTo(cx,cy,B.x,B.y);ctx.stroke();
-        if (i % 5 === 0) {
+        if (active>.025 && i % 5 === 0) {
           const t=(time/(2100-current*1050)+order)%1,q=1-t;
           const x=q*q*A.x+2*q*t*cx+t*t*B.x,y=q*q*A.y+2*q*t*cy+t*t*B.y;
-          const glow=ctx.createRadialGradient(x,y,0,x,y,9);glow.addColorStop(0,'#fff3c8');glow.addColorStop(1,'rgba(238,186,90,0)');
+          const glow=ctx.createRadialGradient(x,y,0,x,y,9);glow.addColorStop(0,'rgba(255,243,200,'+Math.min(1,active*1.45)+')');glow.addColorStop(1,'rgba(238,186,90,0)');
           ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();
         }
       });
       points.forEach(point => {
         const {x,y}=nodePosition(point),r=2.2+current*3+Math.sin(time/650+point.phase)*.9;
         const glow=ctx.createRadialGradient(x,y,0,x,y,r*5);
-        glow.addColorStop(0,'rgba(255,234,178,.86)');glow.addColorStop(.23,'rgba(229,180,98,.34)');glow.addColorStop(1,'rgba(229,180,98,0)');
+        glow.addColorStop(0,'rgba(255,234,178,'+(.10+energy*.86)+')');glow.addColorStop(.23,'rgba(229,180,98,'+(.035+energy*.38)+')');glow.addColorStop(1,'rgba(229,180,98,0)');
         ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,r*5,0,Math.PI*2);ctx.fill();
       });
     }
@@ -82,7 +89,7 @@ export function Neuroplasticity({ motion, visible }: { motion: boolean; visible:
     if (motion && visible && inView) frame = requestAnimationFrame(tick);
     else draw(0);
     return () => { cancelAnimationFrame(frame); fit.disconnect(); };
-  }, [stage, motion, visible, inView]);
+  }, [stage, interaction, motion, visible, inView]);
 
   return <section ref={wrapper} className={'neural-story'+(!motion?' neural-story-still':'')} aria-label="Neuroplasticity">
     <div className="neural-stage">
@@ -91,7 +98,7 @@ export function Neuroplasticity({ motion, visible }: { motion: boolean; visible:
         <small>Neuroplasticity</small>
         <div className="neural-tabs">{chapters.map(([name], i) =>
           <button key={name} aria-pressed={stage === i} onClick={() => {
-            const value=[0,.5,.9][i];target.current=value;setProgress(value);setStage(i);
+            const value=[.19,.5,.9][i];manual.current=i===0?.19:0;target.current=value;setProgress(value);setStage(i);setInteraction(n=>n+1);
             if(motion)anchors.current[i]?.scrollIntoView({block:'start', behavior:'smooth'});
           }}>{name}</button>)}</div>
       </div>

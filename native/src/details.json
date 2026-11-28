@@ -68,9 +68,9 @@
     ]
   },
   "lens": {
-    "title": "RiAura Lens: wearable concept",
+    "title": "RiAura View: wearable concept",
     "blocks": [
-      "Everyday experience, made visible. RiAura Lens is a spectacles-based wearable concept exploring how selected physiological and behavioural indicators can be observed and presented in one place, so you can notice your own patterns over time.",
+      "Everyday experience, made visible. RiAura View is a spectacles-based wearable concept exploring how selected physiological and behavioural indicators can be observed and presented in one place, so you can notice your own patterns over time.",
       "Area  ·  What it explores",
       "Attention  ·  Attention-related patterns through defined tasks or suitable measurements",
       "Inhibitory control  ·  Response control, using appropriate testing protocols",
@@ -78,13 +78,13 @@
       "Sleep  ·  Available sleep measurements or estimates",
       "HRV  ·  Heart rate variability data and trends, where supported",
       "Planned experience: personal dashboard, historical trends, daily and weekly summaries, activity and sleep logs, secure sync with the RiAura ecosystem.",
-      "What Lens is not. HRV is a physiological measure, not a direct measure of intelligence, memory or attention, and consumer-wearable HRV has real limits. We will present measurements in context, and we will show attention and inhibitory control as measured features only where we have a validated method."
+      "What RiAura View is not. HRV is a physiological measure, not a direct measure of intelligence, memory or attention, and consumer-wearable HRV has real limits. We will present measurements in context, and we will show attention and inhibitory control as measured features only where we have a validated method."
     ]
   },
   "gym": {
-    "title": "RiAura Gym (Cog-Gym): 18+",
+    "title": "RiAura Gym: 18+",
     "blocks": [
-      "Where the body trains the mind. Cog-Gym is RiAura’s physical-cognitive vertical: movement, coordination and cognitive engagement in one interactive gym environment, with suitable equipment and structured activities.",
+      "Where the body trains the mind. RiAura Gym is RiAura’s physical-cognitive vertical: movement, coordination and cognitive engagement in one interactive gym environment, with suitable equipment and structured activities.",
       "Focus  ·  Example",
       "Hand-eye coordination  ·  Targeting and tracking challenges",
       "Balance and movement  ·  Guided balance sequences",
@@ -92,7 +92,7 @@
       "Movement sequencing  ·  Remember-and-move patterns",
       "Cognitive load in motion  ·  Thinking tasks during physical activity",
       "Your session: orientation → suitable baseline → individual or group activity → guided physical-cognitive experience → session record and progress summary.",
-      "Why it matters. Physical activity supports brain health as well as physical well-being, and WHO recognises benefits for cognitive development in children and cognitive health in adults. Cog-Gym turns that understanding into something practical and enjoyable."
+      "Why it matters. Physical activity supports brain health as well as physical well-being, and WHO recognises benefits for cognitive development in children and cognitive health in adults. RiAura Gym turns that understanding into something practical and enjoyable."
     ]
   },
   "age": {
@@ -134,18 +134,11 @@
     ]
   },
   "my-riaura": {
-    "title": "My RiAura (Future vision)",
+    "title": "My RiAura — Future Vision",
     "blocks": [
-      "One place for your whole journey. My RiAura is the planned central platform connecting Assessment, Labs, Lens and Gym into a single personalised experience. Features launch only when the underlying products, permissions and data integrations are ready.",
-      "Section  ·  Purpose",
-      "My Profile  ·  Your details and age pathway",
-      "My Assessment  ·  History and reports",
-      "My Activities  ·  Labs activity history",
-      "My Progress  ·  Participation and performance trends",
-      "My Lens  ·  Wearable information, where available",
-      "My Gym  ·  Physical-cognitive sessions",
-      "My Recommendations  ·  Suitable activities and next steps",
-      "The loop: Assessment (understand) → Labs (engage) → Lens (observe) → Gym (integrate) → back to My RiAura."
+      "My RiAura is the planned personal home for your lifelong cognitive journey. It will bring RiAura Assessment, RiAura Labs, RiAura View and RiAura Gym together into one connected experience.",
+      "The vision is to help people understand their starting point, discover suitable activities, reflect on their own experiences and follow their progress over time.",
+      "This is a future vision. Features will become available only when the relevant products, permissions and integrations are ready."
     ]
   },
   "families": {
@@ -183,7 +176,7 @@
       "Cognitive awareness workshop  ·  Facilitated session",
       "Problem-solving activities  ·  Team challenges",
       "Learning engagement  ·  Ongoing activities",
-      "Physical-cognitive group sessions  ·  On-site or Cog-Gym",
+      "Physical-cognitive group sessions  ·  On-site or RiAura Gym",
       "Digital cognitive challenges  ·  Online",
       "Wellness education  ·  Talks and resources"
     ]
@@ -207,9 +200,9 @@
     "title": "Our Roadmap",
     "blocks": [
       "Phase  ·  Theme  ·  Focus",
-      "1  ·  Foundation  ·  Brand and website; assessment methodology; age pathways; Labs library; Lens specifications; Gym experience model; first educational content",
+      "1  ·  Foundation  ·  Brand and website; assessment methodology; age pathways; RiAura Labs library; RiAura View specifications; RiAura Gym experience model; first educational content",
       "2  ·  Integration  ·  My RiAura; connected assessment and activity pathways; progress dashboards; expanded libraries; wearable development; institutional partnerships; events; scientific review network",
-      "3  ·  Scale  ·  All eight age groups; physical Cog-Gym spaces; wider wearable ecosystem; education and organisation partnerships; wider reach; responsible prenatal programmes with healthcare partners; long-term research collaborations",
+      "3  ·  Scale  ·  All eight age groups; physical RiAura Gym spaces; wider wearable ecosystem; education and organisation partnerships; wider reach; responsible prenatal programmes with healthcare partners; long-term research collaborations",
       "Proposed phases, not confirmed launch dates.",
       "Long-term ambition. An integrated human intelligence ecosystem that connects understanding, technology, learning and physical engagement into one continuous journey of development."
     ]
@@ -218,11 +211,11 @@
     "title": "FAQ",
     "blocks": [
       "What is RiAura? An integrated human intelligence ecosystem that brings together cognitive assessment, interactive activities, wearable technology and physical-cognitive experiences to explore human development.",
-      "Who can use RiAura? The planned ecosystem covers eight age groups, from 3 years to older adulthood. Each service has its own age suitability, for example Gym is 18+.",
+      "Who can use RiAura? The planned ecosystem covers eight age groups, from 3 years to older adulthood. Each service has its own age suitability, for example RiAura Gym is 18+.",
       "What is RiAura Assessment? A proprietary assessment developed by the Aaruchudar team to explore attention, memory, decision-making and reasoning.",
       "What is RiAura Labs? A digital engagement platform of games and activities designed around selected cognitive processes and neuroplasticity-related concepts.",
-      "What is RiAura Lens? A spectacles-based wearable concept exploring selected attention-related, memory-related, sleep and physiological indicators.",
-      "What is RiAura Gym? Also called Cog-Gym, an initiative integrating physical and cognitive activity to explore coordination between brain and body. Proposed for ages 18+.",
+      "What is RiAura View? A spectacles-based wearable concept exploring selected attention-related, memory-related, sleep and physiological indicators.",
+      "What is RiAura Gym? An initiative integrating physical and cognitive activity to explore coordination between brain and body. Proposed for ages 18+.",
       "Does RiAura diagnose cognitive conditions? No. Our activities and assessments are not medical or psychological diagnoses. Any diagnostic service would need the right professional, regulatory and scientific framework.",
       "Is RiAura safe for children? Children’s pathways are age-specific, with parent or guardian involvement. They are not a replacement for professional developmental evaluation.",
       "What is neuroplasticity? The brain’s ability to adapt and reorganise in response to experience and learning.",

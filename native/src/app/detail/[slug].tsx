@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import details from '../../details.json';
 import { Action, Copy, Heading, Label, palette as c } from '../../ui';
 import { BrandMark } from '../../brand-mark';
+import { MyRiAura } from '../../my-riaura';
 
 const assessmentUrl = process.env.EXPO_PUBLIC_ASSESSMENT_URL;
 const roles = ['Individual', 'Parent', 'School or institution', 'Organisation', 'Researcher or partner', 'Media'];
@@ -108,7 +109,7 @@ export default function Detail() {
           <Copy>Context to consider · Sleep, environment and familiarity with the format can affect a session.</Copy>
           <Action label="Assessment details" href="/detail/assessment" mode="plain" />
         </View>}
-        {entry?.blocks.map((block, i) => {
+        {slug==='my-riaura'?<MyRiAura wide={width>=760}/>:entry?.blocks.map((block, i) => {
           if (slug === 'faq' && block.includes('? ')) {
             const index = block.indexOf('? ') + 1;
             const question = block.slice(0, index);

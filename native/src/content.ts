@@ -1,8 +1,8 @@
 export const products = [
-  { name: 'Assessment', verb: 'Understand', status: 'See launch status', description: 'Explore attention, memory, reasoning and decision-making through a proprietary framework.', detail: 'assessment' },
-  { name: 'Labs', verb: 'Engage', status: 'In development', description: 'Handcrafted games and cognitive workouts that feel like play, rather than exams.', detail: 'labs' },
-  { name: 'Lens', verb: 'Observe', status: 'Wearable concept · In development', description: 'A spectacles-based wearable concept for everyday patterns in attention-related tasks, sleep and HRV.', detail: 'lens' },
-  { name: 'Gym', verb: 'Integrate', status: '18+ · In development', description: 'Movement, coordination and cognitive engagement in one interactive gym environment.', detail: 'gym' },
+  { name: 'RiAura Assessment', verb: 'Understand', status: 'See launch status', description: 'Explore attention, memory, reasoning and decision-making through a proprietary framework.', detail: 'assessment' },
+  { name: 'RiAura Labs', verb: 'Engage', status: 'In development', description: 'Handcrafted games and cognitive workouts that feel like play, rather than exams.', detail: 'labs' },
+  { name: 'RiAura View', verb: 'Observe', status: 'Wearable concept · In development', description: 'A spectacles-based wearable concept for everyday patterns in attention-related tasks, sleep and HRV.', detail: 'lens' },
+  { name: 'RiAura Gym', verb: 'Integrate', status: '18+ · In development', description: 'Movement, coordination and cognitive engagement in one interactive gym environment.', detail: 'gym' },
 ] as const;
 
 export const stages = [
@@ -20,7 +20,7 @@ export const journey = [
   ['Get started', 'Choose your age group and pathway.'],
   ['Complete the assessment', 'Short, structured, engaging tasks.'],
   ['Understand your results', 'A clear Cognitive Passport for the dimensions measured.'],
-  ['Keep developing', 'Matched activities in Labs and beyond.'],
+  ['Keep developing', 'Matched activities in RiAura Labs and beyond.'],
 ];
 
 export const science = [

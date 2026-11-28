@@ -35,6 +35,6 @@ export default function AtlasArt({ index, animate, zoom, inside }: { index: numb
 }
 
 const styles = StyleSheet.create({
-  stage: { position:'absolute', top:0, right:0, bottom:0, left:0, backgroundColor: '#142024', overflow: 'hidden' },
+  stage: { position:'absolute', top:0, right:0, bottom:0, left:0, backgroundColor: '#233844', overflow: 'hidden' },
   image: { width: '100%', height: '100%' },
 });

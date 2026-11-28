@@ -10,7 +10,7 @@
 .pathway-node-0,.pathway-node-1{left:0}.pathway-node-2,.pathway-node-3{right:0}.pathway-node-0,.pathway-node-2{top:5%}.pathway-node-1,.pathway-node-3{bottom:5%}.pathway-node.pathway-open{z-index:5}
 .pathway-trigger{display:flex;align-items:center;gap:15px;text-align:left;color:#f5f4f3;border:0;background:transparent;padding:8px 0;width:100%;cursor:pointer}
 .pathway-icon{display:grid;place-items:center;width:64px;height:64px;flex-shrink:0;font-size:30px;border-radius:50%;color:var(--node-color);background:color-mix(in srgb,var(--node-color) 15%,#0a1323);border:1px solid color-mix(in srgb,var(--node-color) 40%,transparent);box-shadow:0 0 28px color-mix(in srgb,var(--node-color) 16%,transparent);transition:transform .3s,box-shadow .3s}
-.pathway-trigger strong{font:700 clamp(18px,2vw,30px)/1.2 Arial,sans-serif;display:block}.pathway-trigger small{display:block;color:#b6c5d7;font:400 15px/1.4 Arial,sans-serif;margin-top:4px}
+.pathway-trigger strong{font:700 clamp(17px,1.7vw,26px)/1.2 Arial,sans-serif;display:block;overflow-wrap:normal}.pathway-trigger small{display:block;color:#b6c5d7;font:400 15px/1.4 Arial,sans-serif;margin-top:4px}
 .pathway-trigger:hover .pathway-icon,.pathway-open .pathway-icon{transform:scale(1.08);box-shadow:0 0 38px color-mix(in srgb,var(--node-color) 40%,transparent)}
 .pathway-preview{position:absolute;top:100%;left:0;width:min(365px,80vw);background:#101e30f5;border:1px solid color-mix(in srgb,var(--node-color) 45%,#26374a);border-radius:15px;box-shadow:0 22px 70px #0009;overflow:hidden;transform-origin:top left}
 .pathway-node-2 .pathway-preview,.pathway-node-3 .pathway-preview{left:auto;right:0;transform-origin:top right}

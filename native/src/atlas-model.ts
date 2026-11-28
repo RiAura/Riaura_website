@@ -1,10 +1,10 @@
 export const regions = [
-  { name: 'Frontal lobe', summary: 'Involved in planning, decision-making and voluntary movement.', color: '#F2CF90', angle: -0.55 },
-  { name: 'Parietal lobe', summary: 'Helps process touch and understand where things are in space.', color: '#ABCBE5', angle: -0.2 },
-  { name: 'Temporal lobe', summary: 'Involved in hearing, language and memory.', color: '#EAAB91', angle: 0.18 },
-  { name: 'Occipital lobe', summary: 'Processes information from the eyes.', color: '#C9B1E6', angle: 0.52 },
-  { name: 'Cerebellum', summary: 'Helps coordinate movement, posture and balance.', color: '#92D1BD', angle: 0.32 },
-  { name: 'Brainstem', summary: 'Helps regulate vital functions such as breathing and heart rate.', color: '#E5BB7B', angle: 0 },
+  { name: 'Frontal lobe', summary: 'Involved in planning, decision-making and voluntary movement.', color: '#F1B96C', angle: -0.55 },
+  { name: 'Parietal lobe', summary: 'Helps process touch and understand where things are in space.', color: '#86BADB', angle: -0.2 },
+  { name: 'Temporal lobe', summary: 'Involved in hearing, language and memory.', color: '#E59A8B', angle: 0.18 },
+  { name: 'Occipital lobe', summary: 'Processes information from the eyes.', color: '#B8A0D7', angle: 0.52 },
+  { name: 'Cerebellum', summary: 'Helps coordinate movement, posture and balance.', color: '#89CBB8', angle: 0.32 },
+  { name: 'Brainstem', summary: 'Helps regulate vital functions such as breathing and heart rate.', color: '#DDAE79', angle: 0 },
 ] as const;
 
 function surface(count: number, radius: number[], offset: number[]) {

@@ -55,14 +55,14 @@ export function Atlas({ motion, visible, row }: { motion: boolean; visible: bool
 }
 
 const s = StyleSheet.create({
-  shell: { backgroundColor: '#182226', borderRadius: 12, overflow: 'hidden', marginTop: 10 },
+  shell: { backgroundColor: '#1B2932', borderRadius: 12, overflow: 'hidden', marginTop: 10 },
   row: { flexDirection: 'row' },
-  art: { flexGrow: 1, flexBasis: '48%', minHeight: 365, backgroundColor: '#10181F' },
+  art: { flexGrow: 1, flexBasis: '48%', minHeight: 365, backgroundColor: '#15232E' },
   content: { flexGrow: 1, flexBasis: '52%', minWidth: 0, gap: 11, padding: 26 },
   counter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   hint: { position: 'absolute', bottom: 13, alignSelf: 'center', color: '#B8C9BE', fontSize: 12 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  choice: { backgroundColor:'#213033', borderColor: '#425454', borderWidth: 1, borderRadius: 22, paddingHorizontal: 13, paddingVertical: 7, minHeight: 44, justifyContent: 'center' },
+  choice: { backgroundColor:'#253842', borderColor: '#46606B', borderWidth: 1, borderRadius: 22, paddingHorizontal: 13, paddingVertical: 7, minHeight: 44, justifyContent: 'center' },
   selected: { backgroundColor: c.gold, borderColor: c.gold },
   name: { color: c.paper, fontSize: 12, fontWeight: '700' },
   selectedName: { color: c.ink },

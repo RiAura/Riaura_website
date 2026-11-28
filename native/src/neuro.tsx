@@ -11,13 +11,14 @@ const phases = [
 
 export function Neuroplasticity({ motion, visible, row }: { motion: boolean; visible: boolean; row: boolean }) {
   const [stage, setStage] = useState(0);
-  const phase=usePulse(motion&&visible,3600);
+  const [activated,setActivated]=useState(false);
+  const phase=usePulse(motion&&visible&&activated,3600);
   const scale=phase.interpolate({inputRange:[0,1],outputRange:[1,1.07]});
   const [, title, description] = phases[stage];
   return <View style={[s.card, row && s.row]}>
     <View style={s.diagram} accessible={false} aria-hidden pointerEvents="none">
       <MotionPanel style={StyleSheet.absoluteFill} enabled={motion&&visible} trigger={stage}>
-        <Animated.View style={[StyleSheet.absoluteFill,{transform:[{scale}],opacity:[.62,.82,1][stage]}]}>
+        <Animated.View style={[StyleSheet.absoluteFill,{transform:[{scale}],opacity:activated?[.58,.82,1][stage]:.22}]}>
           <Image source={require('../public/anatomy/neuron-microscopy.jpg')} resizeMode="cover" style={s.image}/>
         </Animated.View>
       </MotionPanel>
@@ -27,7 +28,7 @@ export function Neuroplasticity({ motion, visible, row }: { motion: boolean; vis
       <View style={s.controls}>
         {phases.map(([label], i) => <Pressable key={label} accessibilityRole="button" aria-pressed={stage === i}
           accessibilityState={Platform.OS === 'web' ? undefined : { selected: stage === i }}
-          onPress={() => setStage(i)} style={[s.choice, stage === i && s.selected]}>
+          onPress={() => {setStage(i);setActivated(true)}} style={[s.choice, stage === i && s.selected]}>
           <Text style={[s.name, stage === i && s.selectedName]}>{label}</Text>
         </Pressable>)}
       </View>
