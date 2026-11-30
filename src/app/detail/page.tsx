@@ -1,8 +1,7 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { Box as View, Button as Pressable, Text, css, styles, useViewport } from '../../layout';
 import details from '../../details.json';
 import { Action, Copy, Heading, Label, palette as c } from '../../ui';
-import { BrandMark } from '../../brand-mark';
 import { MyRiAura } from '../../my-riaura';
 import { contact } from '../../contact';
 import { EditorialBody, EditorialHero, getEditorial } from './editorial';
@@ -18,21 +17,47 @@ const fields = [
 ] as const;
 
 function ContactForm() {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [role, setRole] = useState(roles[0]);
+  const [draft, setDraft] = useState<{ body: string; href: string }>();
   const [status, setStatus] = useState('');
+  const draftText = useRef<HTMLTextAreaElement>(null);
+  const subject = 'RiAura enquiry';
 
-  function openDraft() {
-    if (!form.name.trim() || !/^\S+@\S+\.\S+$/.test(form.email.trim()) || !form.message.trim()) {
+  function openDraft(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    if (!name || !message) {
       setStatus('Enter your name, a valid email address and a message.');
       return;
     }
-    const message = [form.message.trim(), '', form.name.trim(), form.email.trim(), role, form.phone.trim()].filter((line, index) => line || index === 1).join('\n');
+    const lines = [message, '', `Name: ${name}`, `Email: ${email}`, `I am a: ${role}`];
+    if (phone) lines.push(`Phone: ${phone}`);
+    const body = lines.join('\n').replace(/\r?\n/g, '\r\n');
+    const href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setDraft({ body, href });
+    setStatus('');
+    const link = document.createElement('a');
+    link.href = href;
+    link.hidden = true;
+    event.currentTarget.append(link);
+    link.click();
+    link.remove();
+  }
+
+  async function copyDraft() {
+    const field = draftText.current;
+    if (!field) return;
     try {
-      window.location.href = `mailto:${contact.email}?subject=RiAura%20enquiry&body=${encodeURIComponent(message)}`;
-      setStatus(`Send your draft to ${contact.email} from your email app.`);
+      await navigator.clipboard.writeText(field.value);
+      setStatus('Draft copied.');
     } catch {
-      setStatus(`Your email app could not open. You can write directly to ${contact.email}.`);
+      field.focus();
+      field.select();
+      setStatus('Draft selected. Use your device’s copy command.');
     }
   }
 
@@ -40,16 +65,15 @@ function ContactForm() {
     return <View key={field.key} style={s.field}>
       <Text style={s.fieldLabel}>{field.label}</Text>
       {field.key === 'message'
-        ? <textarea aria-label={field.label} placeholder={field.placeholder} style={css([s.input, s.message])} value={form.message}
-            onChange={event => setForm(current => ({ ...current, message: event.target.value }))}/>
-        : <input aria-label={field.label} type={field.key === 'email' ? 'email' : field.key === 'phone' ? 'tel' : 'text'}
-            placeholder={field.placeholder} style={css(s.input)} value={form[field.key]}
-            onChange={event => setForm(current => ({ ...current, [field.key]: event.target.value }))}/>}
+        ? <textarea aria-label={field.label} name={field.key} required placeholder={field.placeholder} style={css([s.input, s.message])}/>
+        : <input aria-label={field.label} name={field.key} required={field.key !== 'phone'}
+            type={field.key === 'email' ? 'email' : field.key === 'phone' ? 'tel' : 'text'}
+            autoComplete={field.key === 'phone' ? 'tel' : field.key} placeholder={field.placeholder} style={css(s.input)}/>}
 
     </View>;
   }
 
-  return <View style={s.form}>
+  return <form className="layout-box" style={css(s.form)} onSubmit={openDraft}>
     {fields.slice(0, 3).map(renderField)}
     <Text style={s.fieldLabel}>I am a</Text>
     <View style={s.options}>{roles.map(item => <Pressable aria-pressed={role === item} key={item}
@@ -57,9 +81,18 @@ function ContactForm() {
       <Text style={[s.choiceText, role === item && s.chosenText]}>{item}</Text>
     </Pressable>)}</View>
     {renderField(fields[3])}
-    <Action label="Open email draft" onPress={openDraft} />
+    <Pressable type="submit" style={[s.choice, s.chosen, s.submit]}><Text style={[s.fieldLabel, s.chosenText]}>Open email draft ↗</Text></Pressable>
+    {draft && <View style={s.field}>
+      <Copy>Still here? Reopen the draft or copy it into your email service. The message is sent from your email app.</Copy>
+      <View style={s.options}>
+        <Action label="Reopen email draft" href={draft.href} mode="plain" />
+        <Action label="Copy email draft" onPress={copyDraft} mode="plain" />
+      </View>
+      <textarea ref={draftText} aria-label="Email draft" readOnly style={css([s.input, s.message])}
+        value={`To: ${contact.email}\nSubject: ${subject}\n\n${draft.body}`}/>
+    </View>}
     {!!status && <Text aria-live="polite" style={s.fieldLabel}>{status}</Text>}
-  </View>;
+  </form>;
 }
 
 export function getDetail(slug: string) {
@@ -68,17 +101,34 @@ export function getDetail(slug: string) {
   return { entry, title };
 }
 
-export default function Detail({ slug, canGoBack, onBack }: { slug: string; canGoBack: boolean; onBack: () => void }) {
+function SamplePassport({ standalone = false }: { standalone?: boolean }) {
+  const headingId = useId();
+  return <section className="editorial-section" aria-labelledby={headingId}>
+    <h2 id={headingId}>{standalone ? 'What the passport describes' : 'Sample Cognitive Passport'}</h2>
+    {!standalone && <p>Explore how the passport describes the cognitive skills covered in a RiAura Assessment.</p>}
+    <div className="editorial-table" tabIndex={0} role="region" aria-labelledby={headingId}>
+      <table aria-labelledby={headingId}>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Illustrative task</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Attention</th><td>Focus on relevant information during a task.</td></tr>
+          <tr><th scope="row">Memory</th><td>Recall information after a short interval.</td></tr>
+          <tr><th scope="row">Decision-making</th><td>Choose among response options.</td></tr>
+          <tr><th scope="row">Reasoning</th><td>Identify patterns and relationships.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Sleep, environment and familiarity with the format can affect a session.</p>
+    {standalone && <Action label="RiAura Assessment details" href="/detail/assessment" mode="plain" />}
+  </section>;
+}
+
+export default function Detail({ slug }: { slug: string }) {
   const { width } = useViewport();
   const faqGroup = useId();
   const { entry, title } = getDetail(slug);
   const editorial = getEditorial(slug);
   return <main className="layout-box detail-page" style={s.safe}>
       <View style={[s.wrap, editorial && s.editorialWrap, width <= 420 && { paddingHorizontal: 16 }]}>
-        <div className="detail-navigation">
-          <BrandMark/>
-          {canGoBack && <button type="button" className="detail-back" onClick={onBack}><span aria-hidden="true">←</span> Back</button>}
-        </div>
         {editorial ? <EditorialHero page={editorial} slug={slug} title={title} blocks={entry?.blocks ?? []}/> :
           <Heading level={1} size={width >= 760 ? 68 : 43}>{title}</Heading>}
         {slug === 'contact' && <section className="editorial-section detail-contact">
@@ -96,23 +146,9 @@ export default function Detail({ slug, canGoBack, onBack }: { slug: string; canG
             <><Copy>Online assessment access has not been configured here. Contact the RiAura team for availability.</Copy><Action label="Ask about assessment access" href="/detail/contact" /></>}
           <Action label="View a sample Cognitive Passport" href="/detail/passport" mode="plain" />
         </View>}
-        {slug === 'passport' && <section className="editorial-section">
-          <h2 id={faqGroup}>What the passport describes</h2>
-          <div className="editorial-table" tabIndex={0} role="region" aria-labelledby={faqGroup}>
-            <table aria-labelledby={faqGroup}>
-              <thead><tr><th scope="col">Dimension</th><th scope="col">Illustrative task</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Attention</th><td>Focus on relevant information during a task.</td></tr>
-                <tr><th scope="row">Memory</th><td>Recall information after a short interval.</td></tr>
-                <tr><th scope="row">Decision-making</th><td>Choose among response options.</td></tr>
-                <tr><th scope="row">Reasoning</th><td>Identify patterns and relationships.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Sleep, environment and familiarity with the format can affect a session.</p>
-          <Action label="RiAura Assessment details" href="/detail/assessment" mode="plain" />
-        </section>}
+        {slug === 'passport' && <SamplePassport standalone />}
         {editorial && entry && editorial.sections.length > 0 && <EditorialBody page={editorial} blocks={entry.blocks}/>}
+        {slug === 'assessment' && <SamplePassport />}
         {slug === 'my-riaura' && <MyRiAura wide={width >= 760}/>}
         {slug === 'faq' && <section className="editorial-section detail-faq">
           <h2>Your questions, answered</h2>
@@ -156,4 +192,5 @@ const s = styles({
   chosen: { backgroundColor: c.forest },
   choiceText: { color: c.forest },
   chosenText: { color: '#FFF' },
+  submit: { alignSelf: 'flex-start', paddingHorizontal: 16 },
 });

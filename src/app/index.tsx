@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { audiences, journey, products, science, stages } from '../content';
+import { audiences, journey, science, stages } from '../content';
 import { Action, Copy, Heading, Label, palette as c, sans } from '../ui';
 import { MotionPanel, useReducedMotion, type MotionVariant } from '../motion';
 import { ProductPathways } from '../product-pathways';
@@ -12,8 +12,8 @@ import { BrandMark } from '../brand-mark';
 import { BrainJourney } from '../brain-journey';
 import { contact } from '../contact';
 
-const nav = [['Ecosystem', 'ecosystem'], ...products.map(({ name }) => [name, 'products'] as const), ['Explore by Age', 'age'], ['Learn', 'learn'], ['For You', 'audiences'], ['Events', 'events'], ['About', 'about']] as const;
-type Section = 'top' | 'brainJourney' | 'neuro' | 'journey' | 'guide' | 'cta' | 'footer' | typeof nav[number][1];
+type Section = 'top' | 'brainJourney' | 'neuro' | 'journey' | 'guide' | 'cta' | 'footer'
+  | 'ecosystem' | 'age' | 'learn' | 'audiences' | 'events' | 'about';
 const sectionMotion:Partial<Record<Section,MotionVariant>>={
   ecosystem:'left',age:'scale',journey:'rise',learn:'settle',audiences:'right',events:'fade',about:'scale',guide:'rise',cta:'settle',footer:'fade',
 };
@@ -25,7 +25,6 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
   const gutter = width >= 1440 ? 72 : medium ? 40 : width < 370 ? 20 : 24;
   const [product, setProduct] = useState<number|null>(null);
   const [stage, setStage] = useState(0);
-  const [menu, setMenu] = useState(false);
   const [paused, setPaused] = useState(false);
   const reducedMotion = useReducedMotion();
   const motion = !reducedMotion && !paused;
@@ -72,17 +71,14 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
     };
   }, [isActive]);
 
-  function go(section: Section, index?: number, durationOverride?: number) {
+  function go(section: Section, durationOverride?: number) {
     cancelAnimationFrame(backFrame.current);
-    if (index !== undefined) setProduct(index);
-    setMenu(false);
     backFrame.current = requestAnimationFrame(() => {
-      const region = landing.current?.querySelector('#' + (section === 'products' ? 'brainJourney' : section));
+      const region = landing.current?.querySelector('#' + section);
       if (!region) return;
       const bounds = region.getBoundingClientRect();
       const startY = window.scrollY;
-      const offset = section === 'products' ? Math.max(0, bounds.height - window.innerHeight) * .94 : 0;
-      const destination = section === 'top' ? 0 : startY + bounds.top + offset;
+      const destination = section === 'top' ? 0 : startY + bounds.top;
       if (!motion) { window.scrollTo(0, destination); return; }
       const duration = durationOverride ?? Math.min(1450, Math.max(650, Math.abs(destination - startY) * .34));
       let start: number | undefined;
@@ -99,7 +95,7 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
 
   function backFromProducts() {
     setProduct(null);
-    go('top', undefined, 5600);
+    go('top', 5600);
   }
 
   function band(section: Section, content: ReactNode, style?: CSSProperties) {
@@ -109,10 +105,6 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
   }
 
   const titleSize = wide ? 66 : medium ? 54 : width < 370 ? 43 : 48;
-  const navButtons = nav.map(([label, target], index) => <Pressable key={label}
-    onClick={() => go(target, target === 'products' ? index - 1 : undefined)} style={s.navItem}>
-    <Text style={s.navText}>{label}</Text>
-  </Pressable>);
   const titleFont = wide ? Math.min(132, width * 0.083) : medium ? 72 : Math.min(51,width * 0.126);
   const heroHeight=Math.max(660,Math.min(850,viewportHeight-115));
 
@@ -121,12 +113,6 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
       <div ref={progress} style={{ ...s.progressLine, transform: 'scaleX(0)' }}/>
     </div>
       {band('top', <>
-        <View style={s.header}>
-          <BrandMark onHome={() => go('top')}/>
-          {width >= 1450 && wide ? <View style={[s.navigation, s.navPill]}>{navButtons}</View> : <View><Action label={menu ? 'Close menu' : 'Menu'} mode="plain" expanded={menu} onPress={() => setMenu(!menu)} /></View>}
-          {wide && <View><Action label="Start your assessment" href="/detail/assessment" /></View>}
-        </View>
-        {menu && !(width >= 1450 && wide) && <MotionPanel enter enabled={motion} style={s.menu}>{navButtons}</MotionPanel>}
         <View id="core-hero" style={[s.hero, wide && s.heroDesktop,wide&&{height:heroHeight}]}>
           <View pointerEvents="none" aria-hidden style={s.heroFrame}/>
           <MotionPanel style={s.subtitleRow} variant="left" enter enabled={motion} delay={60}>
@@ -168,7 +154,7 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
         <View style={s.trust}>
           {['Built by the Aaruchudar team', 'Age-appropriate by design', 'Not a diagnostic tool', 'Science-informed'].map(item => <Text key={item} style={s.trustText}>{item}</Text>)}
         </View>
-      </>)}
+      </>, { paddingTop: 12 })}
 
       {band('ecosystem', <View style={[s.split, wide && s.row]}>
         <View style={s.flex}><Label>The ecosystem</Label><Heading size={titleSize}>Human potential is not defined by one number.</Heading></View>
@@ -252,8 +238,7 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
       {band('footer',<View style={s.stack}>
         <BrandMark full onHome={() => go('top')}/>
         <Copy>Beyond Awakening. Rejuvenating an aura around you.</Copy>
-        <View style={s.navigation}>{navButtons}</View>
-        <View style={s.actions}><Action label="FAQ" href="/detail/faq" mode="plain" /><Action label="Contact" href="/detail/contact" mode="plain" /><Action label="My RiAura" href="/detail/my-riaura" mode="plain" /></View>
+        <Action label="FAQ" href="/detail/faq" mode="plain" />
         <View style={s.actions}>
           <Action label={contact.phoneLabel} href={contact.phoneHref} mode="plain" />
           <Action label={contact.email} href={`mailto:${contact.email}`} mode="plain" />
@@ -272,12 +257,6 @@ function AgeProgress({ stage, motion }: { stage: number; motion: boolean }) {
 const s = styles({
   safe: { backgroundColor: c.paper, flex: 1 },
   wrap: { width: '100%', maxWidth: 1560, alignSelf: 'center' },
-  header: { minHeight: 76, alignItems: 'center', justifyContent: 'space-between', flexDirection: 'row', gap: 10 },
-  navigation: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
-  navPill: { borderRadius: 36, backgroundColor: '#F1F1F2', paddingHorizontal: 13, paddingVertical: 2 },
-  navItem: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
-  navText: { color: c.forest, fontSize: 13, fontWeight: '600' },
-  menu: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: c.line },
   hero: { gap: 12, paddingTop: 30, paddingBottom: 22, overflow: 'hidden',position:'relative',backgroundColor:'#fbfaf7',borderRadius:22,paddingHorizontal:16 },
   heroFrame:{position:'absolute',top:0,left:0,right:0,bottom:0,borderWidth:1,borderColor:'#d9dfd6',borderRadius:22},
   heroDesktop: { minHeight: 675, paddingTop: 43, paddingHorizontal:30,justifyContent: 'flex-start' },

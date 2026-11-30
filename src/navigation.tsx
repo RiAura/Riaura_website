@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import Landing from './app';
 import Detail, { getDetail } from './app/detail/page';
 import { appPathname } from './paths';
+import { SiteHeader } from './site-header';
 
 const historyKey = 'riauraNavigation';
 const maxCachedPages = 6;
@@ -9,7 +10,6 @@ const maxCachedPages = 6;
 type Entry = {
   key: string;
   pathname: string;
-  canGoBack: boolean;
 };
 
 function currentEntry() {
@@ -22,7 +22,6 @@ function initialize() {
   const entry: Entry = {
     key: 'initial',
     pathname: window.location.pathname,
-    canGoBack: !!document.referrer && window.history.length > 1,
   };
   window.history.replaceState({ ...window.history.state, [historyKey]: entry }, '');
   return entry;
@@ -57,7 +56,7 @@ export function SiteNavigation() {
     window.history.scrollRestoration = 'manual';
     const switchPage = (entry: Entry, back: boolean) => {
       positions.current.set(active.current.key, window.scrollY);
-      if (document.activeElement instanceof HTMLElement && document.activeElement !== document.body) {
+      if (document.activeElement instanceof HTMLElement && panel.current?.contains(document.activeElement)) {
         focusedLinks.current.set(active.current.key, document.activeElement);
       }
       active.current = entry;
@@ -75,7 +74,7 @@ export function SiteNavigation() {
       if (!canNavigate(url) || url.hash) return;
       event.preventDefault();
       if (url.href === window.location.href) return;
-      const entry: Entry = { key: crypto.randomUUID?.() ?? String(Date.now()) + '-' + sequence.current, pathname: url.pathname, canGoBack: true };
+      const entry: Entry = { key: crypto.randomUUID?.() ?? String(Date.now()) + '-' + sequence.current, pathname: url.pathname };
       direction.current.set(entry.key, ++sequence.current);
       window.history.pushState({ [historyKey]: entry }, '', url);
       switchPage(entry, false);
@@ -109,12 +108,12 @@ export function SiteNavigation() {
     }
   }, [initial.key, route.entry]);
 
-  return <>{route.pages.map(entry => {
+  return <><SiteHeader pathname={route.entry.pathname}/>{route.pages.map(entry => {
     const { home, slug } = pageFor(entry.pathname);
     const isActive = entry.key === route.entry.key;
     return <div key={entry.key} ref={isActive ? panel : undefined} hidden={!isActive} tabIndex={-1}
       className={isActive && !home ? 'detail-route' : undefined} data-back={isActive && route.back}>
-      {home ? <Landing active={isActive}/> : <Detail slug={slug} canGoBack={entry.canGoBack} onBack={() => window.history.back()}/>}
+      {home ? <Landing active={isActive}/> : <Detail slug={slug}/>}
     </div>;
   })}</>;
 }
