@@ -18,7 +18,7 @@ const fields = [
 
 function ContactForm() {
   const [role, setRole] = useState(roles[0]);
-  const [draft, setDraft] = useState<{ body: string; href: string }>();
+  const [draft, setDraft] = useState<string>();
   const [status, setStatus] = useState('');
   const draftText = useRef<HTMLTextAreaElement>(null);
   const subject = 'RiAura enquiry';
@@ -37,11 +37,20 @@ function ContactForm() {
     const lines = [message, '', `Name: ${name}`, `Email: ${email}`, `I am a: ${role}`];
     if (phone) lines.push(`Phone: ${phone}`);
     const body = lines.join('\n').replace(/\r?\n/g, '\r\n');
-    const href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setDraft({ body, href });
-    setStatus('');
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const useMailApp = submitter instanceof HTMLButtonElement && submitter.value === 'mail-app';
     const link = document.createElement('a');
-    link.href = href;
+    if (useMailApp) {
+      link.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else {
+      const compose = new URL('https://mail.google.com/mail/');
+      compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: contact.email, su: subject, body }).toString();
+      link.href = compose.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    setDraft(body);
+    setStatus('');
     link.hidden = true;
     event.currentTarget.append(link);
     link.click();
@@ -81,15 +90,18 @@ function ContactForm() {
       <Text style={[s.choiceText, role === item && s.chosenText]}>{item}</Text>
     </Pressable>)}</View>
     {renderField(fields[3])}
-    <Pressable type="submit" style={[s.choice, s.chosen, s.submit]}><Text style={[s.fieldLabel, s.chosenText]}>Open email draft ↗</Text></Pressable>
+    <View style={s.options}>
+      <Pressable type="submit" value="gmail" style={[s.choice, s.chosen, s.submit]}>
+        <Text style={[s.fieldLabel, s.chosenText]}>Open draft in Gmail <span aria-hidden="true">↗</span></Text>
+      </Pressable>
+      <Pressable type="submit" value="mail-app" style={[s.choice, s.submit]}>
+        <Text style={s.fieldLabel}>Use email app</Text>
+      </Pressable>
+    </View>
     {draft && <View style={s.field}>
-      <Copy>Still here? Reopen the draft or copy it into your email service. The message is sent from your email app.</Copy>
-      <View style={s.options}>
-        <Action label="Reopen email draft" href={draft.href} mode="plain" />
-        <Action label="Copy email draft" onPress={copyDraft} mode="plain" />
-      </View>
+      <Action label="Copy email draft" onPress={copyDraft} mode="plain" />
       <textarea ref={draftText} aria-label="Email draft" readOnly style={css([s.input, s.message])}
-        value={`To: ${contact.email}\nSubject: ${subject}\n\n${draft.body}`}/>
+        value={`To: ${contact.email}\nSubject: ${subject}\n\n${draft}`}/>
     </View>}
     {!!status && <Text aria-live="polite" style={s.fieldLabel}>{status}</Text>}
   </form>;
