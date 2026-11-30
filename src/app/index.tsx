@@ -18,7 +18,7 @@ const sectionMotion:Partial<Record<Section,MotionVariant>>={
   ecosystem:'left',age:'scale',journey:'rise',learn:'settle',audiences:'right',events:'fade',about:'scale',guide:'rise',cta:'settle',footer:'fade',
 };
 
-export default function Landing() {
+export default function Landing({ active: isActive = true }: { active?: boolean }) {
   const { width, height: viewportHeight } = useViewport();
   const wide = width >= 1040;
   const medium = width >= 690;
@@ -30,6 +30,7 @@ export default function Landing() {
   const reducedMotion = useReducedMotion();
   const motion = !reducedMotion && !paused;
   const progress = useRef<HTMLDivElement>(null);
+  const landing = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState<Partial<Record<Section, boolean>>>({ top: true });
   const active = useRef(visible);
   const [seen, setSeen] = useState<Partial<Record<Section, boolean>>>({});
@@ -38,6 +39,7 @@ export default function Landing() {
   const [age, stageName, stageTitle, stageCopy] = stages[stage];
 
   useEffect(() => {
+    if (!isActive) return;
     const measure = () => {
       const height = window.innerHeight;
       const total = Math.max(1, document.documentElement.scrollHeight - height);
@@ -46,7 +48,7 @@ export default function Landing() {
       const nextSeen = { ...visited.current };
       let visibilityChanged = false;
       let seenChanged = false;
-      for (const element of document.querySelectorAll<HTMLElement>('[data-landing-section]')) {
+      for (const element of landing.current?.querySelectorAll<HTMLElement>('[data-landing-section]') ?? []) {
         const id = element.id as Section;
         const bounds = element.getBoundingClientRect();
         nextVisible[id] = bounds.top < height && bounds.bottom > 0;
@@ -68,14 +70,14 @@ export default function Landing() {
       window.removeEventListener('scroll', measure);
       cancelAnimationFrame(backFrame.current);
     };
-  }, []);
+  }, [isActive]);
 
   function go(section: Section, index?: number, durationOverride?: number) {
     cancelAnimationFrame(backFrame.current);
     if (index !== undefined) setProduct(index);
     setMenu(false);
     backFrame.current = requestAnimationFrame(() => {
-      const region = document.getElementById(section === 'products' ? 'brainJourney' : section);
+      const region = landing.current?.querySelector('#' + (section === 'products' ? 'brainJourney' : section));
       if (!region) return;
       const bounds = region.getBoundingClientRect();
       const startY = window.scrollY;
@@ -114,7 +116,7 @@ export default function Landing() {
   const titleFont = wide ? Math.min(132, width * 0.083) : medium ? 72 : Math.min(51,width * 0.126);
   const heroHeight=Math.max(660,Math.min(850,viewportHeight-115));
 
-  return <main id={motion ? 'riaura-motion' : 'riaura-still'} style={s.safe}>
+  return <main ref={landing} id={motion ? 'riaura-motion' : 'riaura-still'} style={s.safe}>
     <div aria-hidden="true" style={s.progressTrack}>
       <div ref={progress} style={{ ...s.progressLine, transform: 'scaleX(0)' }}/>
     </div>

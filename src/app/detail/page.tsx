@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useId, useState } from 'react';
 import { Box as View, Button as Pressable, Text, css, styles, useViewport } from '../../layout';
 import details from '../../details.json';
 import { Action, Copy, Heading, Label, palette as c } from '../../ui';
 import { BrandMark } from '../../brand-mark';
 import { MyRiAura } from '../../my-riaura';
 import { contact } from '../../contact';
+import { EditorialBody, EditorialHero, getEditorial } from './editorial';
+import './detail.css';
 
 const assessmentUrl = import.meta.env.VITE_ASSESSMENT_URL;
 const roles = ['Individual', 'Parent', 'School or institution', 'Organisation', 'Researcher or partner', 'Media'];
@@ -60,66 +62,81 @@ function ContactForm() {
   </View>;
 }
 
-function getDetail(slug: string) {
+export function getDetail(slug: string) {
   const entry = Object.prototype.hasOwnProperty.call(details, slug) ? details[slug as keyof typeof details] : undefined;
   const title = slug === 'contact' ? 'Talk to the RiAura team.' : slug === 'passport' ? 'Sample Cognitive Passport' : entry?.title ?? 'Page unavailable';
   return { entry, title };
 }
 
-export default function Detail({ slug }: { slug: string }) {
+export default function Detail({ slug, canGoBack, onBack }: { slug: string; canGoBack: boolean; onBack: () => void }) {
   const { width } = useViewport();
-  const [expanded, setExpanded] = useState<string>();
+  const faqGroup = useId();
   const { entry, title } = getDetail(slug);
-  useEffect(() => { document.title = title + ' | RiAura'; }, [title]);
-  return <main className="layout-box" style={s.safe}>
-      <View style={s.wrap}>
-        <BrandMark/>
-        <Label>RiAura</Label>
-        <Heading level={1} size={width >= 760 ? 68 : 43}>{title}</Heading>
-        {slug === 'contact' && <>
-          <Copy>Whether you are a parent, a school, an organisation or a researcher, we would like to hear from you.</Copy>
-          <View style={s.options}>
+  const editorial = getEditorial(slug);
+  return <main className="layout-box detail-page" style={s.safe}>
+      <View style={[s.wrap, editorial && s.editorialWrap, width <= 420 && { paddingHorizontal: 16 }]}>
+        <div className="detail-navigation">
+          <BrandMark/>
+          {canGoBack && <button type="button" className="detail-back" onClick={onBack}><span aria-hidden="true">←</span> Back</button>}
+        </div>
+        {editorial ? <EditorialHero page={editorial} slug={slug} title={title} blocks={entry?.blocks ?? []}/> :
+          <Heading level={1} size={width >= 760 ? 68 : 43}>{title}</Heading>}
+        {slug === 'contact' && <section className="editorial-section detail-contact">
+          <div className="detail-contact-options">
+            <h2>Get in touch</h2>
             <Action label={contact.phoneLabel} href={contact.phoneHref} mode="plain" />
             <Action label={contact.email} href={`mailto:${contact.email}`} mode="plain" />
-          </View>
+            <p>RiAura experiences support awareness and engagement. They are not a substitute for medical diagnosis, psychological evaluation or professional healthcare.</p>
+          </div>
           <ContactForm />
-          <Copy>RiAura experiences support awareness and engagement. They are not a substitute for medical diagnosis, psychological evaluation or professional healthcare.</Copy>
-        </>}
+        </section>}
         {slug === 'assessment' && <View style={s.callout}>
           <Label>RiAura Assessment availability</Label>
           {assessmentUrl?.startsWith('https://') ? <Action label="Take the assessment" href={assessmentUrl as `https://${string}`} /> :
             <><Copy>Online assessment access has not been configured here. Contact the RiAura team for availability.</Copy><Action label="Ask about assessment access" href="/detail/contact" /></>}
           <Action label="View a sample Cognitive Passport" href="/detail/passport" mode="plain" />
         </View>}
-        {slug === 'passport' && <View style={s.callout}>
-          <Label>Illustrative example</Label>
-          <Copy>A Cognitive Passport describes performance on selected tasks at a point in time. This sample contains no participant data.</Copy>
-          <Copy>Attention · Focus on relevant information during a task.</Copy>
-          <Copy>Memory · Recall information after a short interval.</Copy>
-          <Copy>Decision-making · Choose among response options.</Copy>
-          <Copy>Reasoning · Identify patterns and relationships.</Copy>
-          <Copy>Context to consider · Sleep, environment and familiarity with the format can affect a session.</Copy>
+        {slug === 'passport' && <section className="editorial-section">
+          <h2 id={faqGroup}>What the passport describes</h2>
+          <div className="editorial-table" tabIndex={0} role="region" aria-labelledby={faqGroup}>
+            <table aria-labelledby={faqGroup}>
+              <thead><tr><th scope="col">Dimension</th><th scope="col">Illustrative task</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Attention</th><td>Focus on relevant information during a task.</td></tr>
+                <tr><th scope="row">Memory</th><td>Recall information after a short interval.</td></tr>
+                <tr><th scope="row">Decision-making</th><td>Choose among response options.</td></tr>
+                <tr><th scope="row">Reasoning</th><td>Identify patterns and relationships.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Sleep, environment and familiarity with the format can affect a session.</p>
           <Action label="RiAura Assessment details" href="/detail/assessment" mode="plain" />
-        </View>}
-        {slug==='my-riaura'?<MyRiAura wide={width>=760}/>:entry?.blocks.map((block, i) => {
-          if (slug === 'faq' && block.includes('? ')) {
+        </section>}
+        {editorial && entry && editorial.sections.length > 0 && <EditorialBody page={editorial} blocks={entry.blocks}/>}
+        {slug === 'my-riaura' && <MyRiAura wide={width >= 760}/>}
+        {slug === 'faq' && <section className="editorial-section detail-faq">
+          <h2>Your questions, answered</h2>
+          {entry?.blocks.map(block => {
             const index = block.indexOf('? ') + 1;
             const question = block.slice(0, index);
-            return <View key={block} style={s.faq}>
-              <Action label={question} mode="plain" expanded={expanded === question}
-                onPress={() => setExpanded(expanded === question ? undefined : question)} />
-              {expanded === question && <Copy>{block.slice(index + 1)}</Copy>}
-            </View>;
-          }
-          return <Copy key={i}>{block}</Copy>;
-        })}
-        {slug === 'events' && <Copy>New event dates and registration details will appear here when confirmed.</Copy>}
+            return <details name={faqGroup} key={block} className="editorial-disclosure">
+              <summary>{question}</summary>
+              <div><p>{block.slice(index + 1)}</p></div>
+            </details>;
+          })}
+        </section>}
+        {slug === 'events' && <section className="editorial-section detail-events">
+          <h2>Upcoming events</h2>
+          <p>New dates and registration details will appear here when confirmed.</p>
+          <Action label="Ask about RiAura events" href="/detail/contact" mode="plain"/>
+        </section>}
         {slug === 'learn' && <>
           <Action label="WHO physical activity guidance" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" mode="plain" />
           <Action label="NINDS sleep and learning" href="https://www.ninds.nih.gov/sites/default/files/2025-05/understanding-sleep.pdf" mode="plain" />
           <Action label="Read our research standards" href="/detail/research" mode="plain" />
         </>}
-        {slug && ['families', 'schools', 'workplaces', 'labs'].includes(slug) && <Action label="Talk to our team" href="/detail/contact" />}
+        {['families', 'schools', 'workplaces', 'labs'].includes(slug) &&
+          <Action label={slug === 'schools' ? 'Partner with us' : 'Talk to our team'} href="/detail/contact" />}
       </View>
   </main>;
 }
@@ -127,8 +144,8 @@ export default function Detail({ slug }: { slug: string }) {
 const s = styles({
   safe: { flex: 1, backgroundColor: c.paper },
   wrap: { alignSelf: 'center', width: '100%', maxWidth: 880, paddingHorizontal: 24, paddingTop: 27, paddingBottom: 60, gap: 18 },
+  editorialWrap: { maxWidth: 1240, gap: 26, paddingBottom: 'clamp(56px, 8vw, 112px)' },
   callout: { padding: 20, backgroundColor: c.sage, gap: 12, borderRadius: 6 },
-  faq: { gap: 10 },
   form: { gap: 13, padding: 18, backgroundColor: c.sage, borderRadius: 6 },
   field: { gap: 5 },
   fieldLabel: { color: c.forest, fontWeight: '700', fontSize: 14 },

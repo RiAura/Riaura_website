@@ -5,8 +5,7 @@ export function publicPath(path: string) {
   return `${base}${path}`;
 }
 
-export function appPathname() {
-  const path = window.location.pathname || '/';
+export function appPathname(path = window.location.pathname || '/') {
   if (!base) return path;
   if (path === base || path === `${base}/`) return '/';
   if (path.startsWith(`${base}/`)) {

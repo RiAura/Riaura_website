@@ -27,23 +27,16 @@ const journeySteps = [
 export function MyRiAura({ wide }: { wide: boolean }) {
   const sectionSize = wide ? 37 : 29;
   return <View style={s.page}>
-    <View style={s.hero}>
-      <Label light>Future vision · In development</Label>
-      <Heading light size={wide ? 48 : 34}>A home for your RiAura journey.</Heading>
-      <Copy light>My RiAura is the planned place to connect what you learn about yourself with what you choose to explore next. The idea is simple. Start with experiences suited to your stage of life, find activities you want to return to and see how your participation changes over time.</Copy>
-      <View style={s.pill}><Text style={s.pillText}>Understand · Engage · Observe · Integrate</Text></View>
-    </View>
-
     <Label>The RiAura ecosystem</Label>
     <Heading size={sectionSize}>What each experience brings.</Heading>
-    <View style={s.grid}>{products.map(product => <View key={product.detail} style={[s.card, wide && s.half]}>
+    <View style={s.grid}>{products.map(product => <View key={product.detail} className="editorial-card" style={[s.card, wide && s.half]}>
       <Label>{product.verb}</Label>
       <Heading size={25}>{product.name}</Heading>
       <Copy>{productRoles[product.detail]}</Copy>
       <Action label={'Explore ' + product.name} href={`/detail/${product.detail}`} mode="plain" />
     </View>)}</View>
 
-    <View style={s.section}>
+    <View className="editorial-section" style={s.section}>
       <Label>The planned dashboard</Label>
       <Heading size={sectionSize}>Pick up where you left off.</Heading>
       <Copy>The dashboard would bring your assessment information and activity history into one place, with guidance for reading results and finding suitable activities.</Copy>
@@ -52,7 +45,7 @@ export function MyRiAura({ wide }: { wide: boolean }) {
       </View>)}</View>
     </View>
 
-    <View style={s.journey}>
+    <View className="editorial-section" style={s.journey}>
       <Label>An example journey</Label>
       <Heading size={sectionSize}>From curiosity to a regular practice.</Heading>
       {journeySteps.map((line, index) => <View key={line} style={s.step}>
@@ -60,7 +53,7 @@ export function MyRiAura({ wide }: { wide: boolean }) {
       </View>)}
     </View>
 
-    <View style={s.section}>
+    <View className="editorial-section" style={s.section}>
       <Label>Development and availability</Label>
       <Heading size={sectionSize}>How to read the vision.</Heading>
       <Copy>A Cognitive Passport reflects performance on selected tasks at a point in time. Progress in a RiAura Labs activity describes that activity. RiAura’s current roadmap places My RiAura in the integration phase. Availability depends on the products, permissions and connections it brings together.</Copy>
@@ -70,6 +63,6 @@ export function MyRiAura({ wide }: { wide: boolean }) {
 }
 
 const s=styles({
-  page:{gap:18},hero:{backgroundColor:'#142831',borderRadius:18,padding:26,gap:18},pill:{alignSelf:'flex-start',borderColor:'#7e9a9c',borderWidth:1,borderRadius:40,paddingVertical:10,paddingHorizontal:14},pillText:{color:'#dcc49a',fontSize:12,fontWeight:'600'},
+  page:{gap:18},
   grid:{flexDirection:'row',flexWrap:'wrap',gap:12},card:{width:'100%',padding:20,gap:12,borderRadius:12,borderColor:'#c8d6cd',borderWidth:1,backgroundColor:'#f6f8f1'},half:{width:'48%',flexGrow:1},section:{gap:16,paddingVertical:20},area:{width:'100%',padding:18,gap:8,borderTopColor:'#a7b8a9',borderTopWidth:1},journey:{padding:22,gap:16,backgroundColor:c.sage,borderRadius:14},step:{flexDirection:'row',alignItems:'flex-start',gap:14},stepNumber:{fontSize:14,lineHeight:24,color:'#806134',fontWeight:'700',minWidth:24},stepCopy:{flex:1},actions:{flexDirection:'row',flexWrap:'wrap',gap:10},
 });
