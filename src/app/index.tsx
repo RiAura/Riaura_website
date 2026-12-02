@@ -114,7 +114,6 @@ export default function Landing({ active: isActive = true }: { active?: boolean 
     </div>
       {band('top', <>
         <View id="core-hero" style={[s.hero, wide && s.heroDesktop,wide&&{height:heroHeight}]}>
-          <View pointerEvents="none" aria-hidden style={s.heroFrame}/>
           <MotionPanel style={s.subtitleRow} variant="left" enter enabled={motion} delay={60}>
             <View style={s.rule} /><Text style={s.subtitle}>Integrated human intelligence ecosystem</Text>
           </MotionPanel>
@@ -257,8 +256,7 @@ function AgeProgress({ stage, motion }: { stage: number; motion: boolean }) {
 const s = styles({
   safe: { backgroundColor: c.paper, flex: 1 },
   wrap: { width: '100%', maxWidth: 1560, alignSelf: 'center' },
-  hero: { gap: 12, paddingTop: 30, paddingBottom: 22, overflow: 'hidden',position:'relative',backgroundColor:'#fbfaf7',borderRadius:22,paddingHorizontal:16 },
-  heroFrame:{position:'absolute',top:0,left:0,right:0,bottom:0,borderWidth:1,borderColor:'#d9dfd6',borderRadius:22},
+  hero: { gap: 12, paddingTop: 30, paddingBottom: 22, overflow: 'hidden', position: 'relative', paddingHorizontal: 16 },
   heroDesktop: { minHeight: 675, paddingTop: 43, paddingHorizontal:30,justifyContent: 'flex-start' },
   heroTitleDesktop: { width: '100%',zIndex:1 },
   heroTitle: { fontFamily: sans, fontWeight: '300', letterSpacing: -3.4,textAlign:'center',color:'#172824' },
@@ -294,7 +292,7 @@ const s = styles({
   progressLine: { height: '100%', width: '100%', backgroundColor: c.gold, transformOrigin: 'left center' },
   ageTrack: { height: 2, backgroundColor: '#53695E', marginTop: 2 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 5 },
-  trust: { borderTopColor: c.line, borderTopWidth: 1, flexDirection: 'row', flexWrap: 'wrap', columnGap: 28, rowGap: 9, paddingVertical: 19 },
+  trust: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 28, rowGap: 9, paddingVertical: 19 },
   trustText: { color: c.forest, fontSize: 12, fontWeight: '600' },
   band: { width: '100%' },
   stack: { paddingVertical: 88, gap: 24 },
